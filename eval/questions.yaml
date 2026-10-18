@@ -25,7 +25,7 @@
     Single crochet 2 together, a decrease that turns 2 stitches into 1. Insert the hook in
     the next stitch, yarn over and pull up a loop; repeat in the following stitch
     (3 loops on hook); yarn over and pull through all 3 loops.
-  source: [crochet-glossary#sc2tog-single-crochet-2-together, cyc-crochet-abbreviations#abbreviations]
+  source: [crochet-glossary#sc2tog-single-crochet-2-together, cyc-crochet-abbreviations#abbreviations, wp-list-of-crochet-stitches#increasing-and-decreasing-stitches]
 
 - id: abbr-02
   category: abbreviation
@@ -35,7 +35,7 @@
   expected_answer: >
     Back loop only: work the stitch through the back loop (the one farther from you)
     instead of both loops. The unused front loop forms a visible ridge.
-  source: [crochet-glossary#blo-back-loop-only, cyc-crochet-abbreviations#abbreviations]
+  source: [crochet-glossary#blo-back-loop-only, cyc-crochet-abbreviations#abbreviations, wp-list-of-crochet-stitches#other-commonly-abbreviated-stitches, wb-getting-started#terminology]
 
 - id: abbr-03
   category: abbreviation
@@ -47,7 +47,7 @@
     of the stitch below instead of into its top loops. Yarn over, insert the hook from front
     to back to front around the post, then finish like a normal dc. The stitch is pushed
     forward, used for ribbing and texture.
-  source: [crochet-glossary#fpdc-front-post-double-crochet, crochet-glossary#post-stitches, cyc-crochet-abbreviations#abbreviations]
+  source: [crochet-glossary#fpdc-front-post-double-crochet, crochet-glossary#post-stitches, cyc-crochet-abbreviations#abbreviations, wp-list-of-crochet-stitches#other-commonly-abbreviated-stitches]
 
 - id: abbr-04
   category: abbreviation
@@ -67,7 +67,7 @@
   expected_answer: >
     Skip: leave the indicated stitch(es) unworked and continue in the next one.
     UK patterns usually say "miss".
-  source: [crochet-glossary#sk-skip, pattern-reading-notes#full-conversion]
+  source: [crochet-glossary#sk-skip, pattern-reading-notes#full-conversion, wb-getting-started#common-abbreviations]
 
 - id: abbr-06
   category: abbreviation
@@ -77,7 +77,7 @@
   expected_answer: >
     Turning chain: the chains made at the start of a row to bring the yarn up to the height
     of the stitches in that row. Whether it counts as a stitch depends on the pattern.
-  source: [crochet-glossary#t-ch-turning-chain, crochet-glossary#turning-chain-conventions, cyc-crochet-abbreviations#abbreviations]
+  source: [crochet-glossary#t-ch-turning-chain, crochet-glossary#turning-chain-conventions, cyc-crochet-abbreviations#abbreviations, wb-stitches#turning-the-chain, wb-getting-started#common-abbreviations]
 
 - id: abbr-07
   category: abbreviation
@@ -87,7 +87,7 @@
   expected_answer: >
     Yarn over: wrap the yarn over the hook from back to front. UK patterns may write
     yrh (yarn round hook) or yoh (yarn over hook).
-  source: [crochet-glossary#yo-yarn-over, pattern-reading-notes#full-conversion, cyc-crochet-abbreviations#term-differences-between-the-us-uk-and-canada]
+  source: [crochet-glossary#yo-yarn-over, pattern-reading-notes#full-conversion, cyc-crochet-abbreviations#term-differences-between-the-us-uk-and-canada, wb-getting-started#common-abbreviations, uk-knitcrochetcreate-dishcloth#abbreviations-for-stitches-used-uk-terms]
 
 - id: abbr-08
   category: abbreviation
@@ -97,7 +97,7 @@
   expected_answer: >
     Increase: work 2 stitches into the same stitch (in amigurumi usually 2 single crochet),
     which adds 1 stitch to the count.
-  source: [crochet-glossary#inc-increase, crochet-glossary#increases-and-the-invisible-decrease]
+  source: [crochet-glossary#inc-increase, crochet-glossary#increases-and-the-invisible-decrease, wp-list-of-crochet-stitches#increasing-and-decreasing-stitches, uk-stitchandstory-am-egg-urumi#abbreviations-uk-terminology]
 
 - id: abbr-09
   category: abbreviation
@@ -108,7 +108,7 @@
     Slip stitch: insert the hook, yarn over and pull the loop through both the stitch and
     the loop on the hook in one motion. Adds almost no height; used to join rounds or move
     the yarn to another position.
-  source: [crochet-glossary#slip-stitch-sl-st]
+  source: [crochet-glossary#slip-stitch-sl-st, wb-stitches#slip-stitch-intl-single-crochet]
 
 - id: abbr-10
   category: abbreviation
@@ -119,7 +119,7 @@
     Half double crochet: yarn over, insert the hook in the stitch, yarn over and pull up a
     loop (3 loops on hook), yarn over and pull through all 3 loops. Its height is between a
     single and a double crochet.
-  source: [crochet-glossary#half-double-crochet-hdc, crochet-glossary#hdc-half-double-crochet]
+  source: [crochet-glossary#half-double-crochet-hdc, crochet-glossary#hdc-half-double-crochet, wb-stitches#half-double-crochet]
 
 # ---------- US <-> UK terminology ----------
 - id: usuk-01
@@ -128,7 +128,7 @@
   terminology: UK
   question: "What is a UK treble (tr) in US terms?"
   expected_answer: "A US double crochet (dc)."
-  source: [cyc-crochet-abbreviations#term-differences-between-the-us-uk-and-canada, pattern-reading-notes#full-conversion, crochet-glossary#us-vs-uk-terms]
+  source: [cyc-crochet-abbreviations#term-differences-between-the-us-uk-and-canada, pattern-reading-notes#full-conversion, crochet-glossary#us-vs-uk-terms, wp-list-of-crochet-stitches#basic-stitches, wb-getting-started#basic-stitches]
 
 - id: usuk-02
   category: us_uk
@@ -136,7 +136,7 @@
   terminology: US
   question: "What is a US single crochet called in UK patterns?"
   expected_answer: "UK double crochet (dc)."
-  source: [cyc-crochet-abbreviations#term-differences-between-the-us-uk-and-canada, pattern-reading-notes#full-conversion, crochet-glossary#us-vs-uk-terms]
+  source: [cyc-crochet-abbreviations#term-differences-between-the-us-uk-and-canada, pattern-reading-notes#full-conversion, crochet-glossary#us-vs-uk-terms, wp-list-of-crochet-stitches#basic-stitches, wb-getting-started#basic-stitches]
 
 - id: usuk-03
   category: us_uk
@@ -144,7 +144,7 @@
   terminology: US
   question: "Convert this to UK terms: 'ch 3, dc in next 5 sts, hdc in next st'"
   expected_answer: "ch 3, tr in next 5 sts, htr in next st."
-  source: [pattern-reading-notes#full-conversion, cyc-crochet-abbreviations#term-differences-between-the-us-uk-and-canada]
+  source: [pattern-reading-notes#full-conversion, cyc-crochet-abbreviations#term-differences-between-the-us-uk-and-canada, wp-list-of-crochet-stitches#basic-stitches, wb-getting-started#basic-stitches]
 
 - id: usuk-04
   category: us_uk
@@ -155,7 +155,7 @@
     In a UK pattern, dc (double crochet) is the stitch called single crochet (sc) in US
     terms. The two systems use the same names for different stitches; UK names are shifted
     up one step: US sc = UK dc, US hdc = UK htr, US dc = UK tr.
-  source: [pattern-reading-notes#why-the-names-differ, pattern-reading-notes#full-conversion, cyc-crochet-abbreviations#term-differences-between-the-us-uk-and-canada]
+  source: [pattern-reading-notes#why-the-names-differ, pattern-reading-notes#full-conversion, cyc-crochet-abbreviations#term-differences-between-the-us-uk-and-canada, wp-list-of-crochet-stitches#basic-stitches, wp-list-of-crochet-stitches#list-of-crochet-stitches]
 
 - id: usuk-05
   category: us_uk
@@ -163,7 +163,7 @@
   terminology: UK
   question: "What is 'htr' in US terms?"
   expected_answer: "Half treble (UK) = half double crochet (hdc) in US terms."
-  source: [cyc-crochet-abbreviations#term-differences-between-the-us-uk-and-canada, pattern-reading-notes#full-conversion]
+  source: [cyc-crochet-abbreviations#term-differences-between-the-us-uk-and-canada, pattern-reading-notes#full-conversion, wp-list-of-crochet-stitches#basic-stitches, uk-bellacoco-half-treble#learn-how-to-crochet-half-treble-half-double-crochet-us]
 
 - id: usuk-06
   category: us_uk
@@ -179,7 +179,7 @@
   terminology: US
   question: "What is a US treble (tr) in UK terms?"
   expected_answer: "A UK double treble (dtr)."
-  source: [cyc-crochet-abbreviations#term-differences-between-the-us-uk-and-canada, pattern-reading-notes#full-conversion, crochet-glossary#us-vs-uk-terms]
+  source: [cyc-crochet-abbreviations#term-differences-between-the-us-uk-and-canada, pattern-reading-notes#full-conversion, crochet-glossary#us-vs-uk-terms, wp-list-of-crochet-stitches#basic-stitches, wb-getting-started#basic-stitches]
 
 - id: usuk-08
   category: us_uk
@@ -335,7 +335,7 @@
     Skip the first chain next to the hook and work a single crochet in the second chain,
     then 1 sc in every remaining chain. Turn the work at the end. You should have 20 sc,
     so the foundation chain had 21 chains.
-  source: [pattern-reading-notes#working-into-the-foundation-chain]
+  source: [pattern-reading-notes#working-into-the-foundation-chain, wb-stitches#turning-the-chain, wb-stitches#single-crochet-intl-double-crochet]
 
 - id: row-07
   category: row
@@ -389,7 +389,7 @@
     An adjustable loop used to start working in the round: you work the first round of
     stitches into the loop, then pull the tail to close the centre hole completely. Common
     in amigurumi, hats and anything started from the centre.
-  source: [crochet-glossary#magic-ring, crochet-glossary#mr-magic-ring]
+  source: [crochet-glossary#magic-ring, crochet-glossary#mr-magic-ring, wp-granny-square#construction]
 
 - id: tech-02
   category: technique
@@ -431,7 +431,7 @@
   expected_answer: >
     Finish the piece: cut the yarn leaving a tail, yarn over and pull the tail all the way
     through the loop on the hook, then pull to tighten.
-  source: [pattern-reading-notes#fastening-off]
+  source: [pattern-reading-notes#fastening-off, wb-getting-started#terminology]
 
 - id: tech-06
   category: technique
@@ -442,7 +442,7 @@
     The row of chain stitches you make first, which the first row is worked into. The
     pattern says how many to make; it usually includes extra chains for the turning height
     of the first row's stitches.
-  source: [crochet-glossary#foundation-chain, pattern-reading-notes#how-many-chains-for-the-foundation-chain]
+  source: [crochet-glossary#foundation-chain, pattern-reading-notes#how-many-chains-for-the-foundation-chain, wb-stitches#chaining]
 
 # ---------- Ambiguous / tricky ----------
 - id: amb-01
@@ -455,7 +455,7 @@
     is the US single crochet. Check whether the pattern says which system it uses, or look
     for clues: 'sc' only exists in US patterns; 'htr' and 'dtr' point to UK.
     The answer must not guess silently.
-  source: [pattern-reading-notes#how-to-tell-which-terms-a-pattern-uses, crochet-glossary#us-vs-uk-terms]
+  source: [pattern-reading-notes#how-to-tell-which-terms-a-pattern-uses, crochet-glossary#us-vs-uk-terms, wp-list-of-crochet-stitches#basic-stitches]
 
 - id: amb-02
   category: ambiguous
@@ -465,7 +465,7 @@
   expected_answer: >
     Most likely UK: 'htr' is a UK-only term and UK patterns don't use 'sc'.
     So its tr = US dc and htr = US hdc.
-  source: [pattern-reading-notes#how-to-tell-which-terms-a-pattern-uses]
+  source: [pattern-reading-notes#how-to-tell-which-terms-a-pattern-uses, wp-list-of-crochet-stitches#basic-stitches]
 
 - id: amb-03
   category: ambiguous
@@ -536,7 +536,7 @@
   expected_answer: >
     In UK terms dc is the US single crochet. Work 2 of them into every stitch of the
     previous round: 6 stitches each become 2, so you end with 12.
-  source: [pattern-reading-notes#full-conversion, pattern-reading-notes#flat-circle-in-single-crochet, cyc-crochet-abbreviations#term-differences-between-the-us-uk-and-canada]
+  source: [pattern-reading-notes#full-conversion, pattern-reading-notes#flat-circle-in-single-crochet, cyc-crochet-abbreviations#term-differences-between-the-us-uk-and-canada, wp-list-of-crochet-stitches#basic-stitches, uk-stitchandstory-am-egg-urumi#abbreviations-uk-terminology]
 
 - id: row-12
   category: row
@@ -546,7 +546,7 @@
   expected_answer: >
     UK tr = US dc. The ch 3 is the first tr, so skip the stitch at its base and work 1 tr
     in each remaining stitch; the ch 3 is included in the count of 20.
-  source: [pattern-reading-notes#full-conversion, pattern-reading-notes#turning-chain-that-counts-as-a-stitch]
+  source: [pattern-reading-notes#full-conversion, pattern-reading-notes#turning-chain-that-counts-as-a-stitch, wp-list-of-crochet-stitches#basic-stitches]
 
 - id: row-13
   category: row
@@ -558,7 +558,7 @@
     increase), then 1 dc in each of the next 2 stitches; repeat around. Each repeat uses
     3 stitches and makes 4, so from 18 stitches (6 repeats) you end with 24. Join with a
     slip stitch into the first dc of the round.
-  source: [pattern-reading-notes#full-conversion, pattern-reading-notes#flat-circle-in-single-crochet, pattern-reading-notes#joined-rounds]
+  source: [pattern-reading-notes#full-conversion, pattern-reading-notes#flat-circle-in-single-crochet, pattern-reading-notes#joined-rounds, wp-list-of-crochet-stitches#basic-stitches]
 
 - id: row-14
   category: row
@@ -568,7 +568,7 @@
   expected_answer: >
     UK dc = US sc, dc2tog = US sc2tog. Ch 1 is not a stitch. Each repeat uses 5 stitches
     and makes 4, so from 20 stitches (4 repeats) you end with 16.
-  source: [pattern-reading-notes#full-conversion, pattern-reading-notes#decrease-rounds, pattern-reading-notes#turning-chain-that-does-not-count]
+  source: [pattern-reading-notes#full-conversion, pattern-reading-notes#decrease-rounds, pattern-reading-notes#turning-chain-that-does-not-count, uk-stitchandstory-am-egg-urumi#abbreviations-uk-terminology]
 
 # UK -> US conversion (usuk-03 only tests US -> UK)
 - id: usuk-09
@@ -577,7 +577,7 @@
   terminology: UK
   question: "Convert this to US terms: 'ch 2, 1 htr in each of next 4 sts, miss 1 st, 3 tr in next st'"
   expected_answer: "ch 2, hdc in next 4 sts, sk 1 st, 3 dc in next st."
-  source: [pattern-reading-notes#full-conversion, cyc-crochet-abbreviations#term-differences-between-the-us-uk-and-canada]
+  source: [pattern-reading-notes#full-conversion, cyc-crochet-abbreviations#term-differences-between-the-us-uk-and-canada, wp-list-of-crochet-stitches#basic-stitches, wb-getting-started#basic-stitches]
 
 - id: usuk-10
   category: us_uk
@@ -587,7 +587,7 @@
   expected_answer: >
     Slip stitch (US: sl st): insert the hook, yarn over and pull the loop through the
     stitch and the loop on the hook in one motion. Used to join rounds or move the yarn.
-  source: [cyc-crochet-abbreviations#term-differences-between-the-us-uk-and-canada, pattern-reading-notes#full-conversion, crochet-glossary#slip-stitch-sl-st]
+  source: [cyc-crochet-abbreviations#term-differences-between-the-us-uk-and-canada, pattern-reading-notes#full-conversion, crochet-glossary#slip-stitch-sl-st, uk-stitchandstory-am-egg-urumi#abbreviations-uk-terminology, uk-bellacoco-half-treble#terms-abbreviations, wp-list-of-crochet-stitches#basic-stitches]
 
 # Pattern-defined special stitches (amb-04 was the only one)
 - id: amb-05
@@ -599,7 +599,7 @@
     A shell is a special stitch defined by the pattern: several stitches (often 5 dc)
     worked into the same stitch or space, but the number and stitch type vary between
     designers. Check the pattern's special-stitches section; its definition wins.
-  source: [pattern-reading-notes#pattern-defined-special-stitches, crochet-glossary#bobble-cluster-and-shell]
+  source: [pattern-reading-notes#pattern-defined-special-stitches, crochet-glossary#bobble-cluster-and-shell, wp-shell-stitch#fan-stitch, wp-shell-stitch#construction]
 
 - id: amb-06
   category: ambiguous
@@ -610,7 +610,7 @@
     Cluster: several stitches (often dc) each worked up to the last yarn over, then joined
     by pulling through all loops at once, so they share one top. The number of stitches and
     where they're worked are pattern-defined; the special-stitches section wins.
-  source: [crochet-glossary#cl-cluster, pattern-reading-notes#pattern-defined-special-stitches, crochet-glossary#bobble-cluster-and-shell]
+  source: [crochet-glossary#cl-cluster, pattern-reading-notes#pattern-defined-special-stitches, crochet-glossary#bobble-cluster-and-shell, wp-list-of-crochet-stitches#other-commonly-abbreviated-stitches]
 
 # Out-of-scope rules from SCOPE.md that had no test
 - id: oos-05
