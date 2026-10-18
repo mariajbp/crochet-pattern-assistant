@@ -1,6 +1,6 @@
 import pytest
 
-from crochet_assistant.corpus.load import parse_document
+from crochet_assistant.corpus.load import parse_document, unbold
 
 RAW = """---
 id: demo
@@ -34,6 +34,20 @@ def test_sections_paths_and_anchors():
     assert s[0].text == "Intro before any heading."
     assert s[3].path == ("Demo pattern", "Round 1")  # bold markers dropped, parent kept
     assert s[3].text == "6 dc into a magic ring (6)"
+
+
+@pytest.mark.parametrize(
+    "heading, expected",
+    [
+        ("**Round 1**", "Round 1"),
+        ("**Bee** **Appliqué** 1", "Bee Appliqué 1"),
+        ("**Pattern:** (2)", "Pattern: (2)"),
+        ("Double asterisks (ending last rep at **)", "Double asterisks (ending last rep at **)"),
+        ("Single asterisk (rep from *)", "Single asterisk (rep from *)"),
+    ],
+)
+def test_unbold_strips_markup_pairs_but_keeps_notation(heading, expected):
+    assert unbold(heading) == expected
 
 
 def test_empty_section_is_kept_with_empty_text():

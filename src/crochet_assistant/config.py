@@ -26,6 +26,8 @@ class Settings(BaseSettings):
 
     # Default models (the benchmark will loop over several)
     embedding_model: str = "nomic-embed-text"
+    # chunk sizes are counted with this tokenizer (BERT WordPiece, as nomic-embed-text uses)
+    tokenizer: str = "bert-base-uncased"
     llm_model: str = "qwen2.5:3b"
 
 

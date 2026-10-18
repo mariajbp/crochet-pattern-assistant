@@ -8,12 +8,11 @@ authors = [
 ]
 requires-python = ">=3.12"
 dependencies = [
-    # HTML parsing for the scraper
-    # HTTP client for downloading pages
     "openai",            # client for Ollama and vLLM (both speak the OpenAI API)
     "pydantic-settings", # typed config from env vars / .env
     "pyyaml",            # eval set and corpus front matter
     "qdrant-client",     # vector database client
+    "tokenizers>=0.23.3", # exact token counts for chunk sizes (BERT WordPiece)
 ]
 
 [build-system]

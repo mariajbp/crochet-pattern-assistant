@@ -25,7 +25,7 @@
     Single crochet 2 together, a decrease that turns 2 stitches into 1. Insert the hook in
     the next stitch, yarn over and pull up a loop; repeat in the following stitch
     (3 loops on hook); yarn over and pull through all 3 loops.
-  source: [crochet-glossary#sc2tog-single-crochet-2-together, cyc-crochet-abbreviations#abbreviations, wp-list-of-crochet-stitches#increasing-and-decreasing-stitches]
+  source: [crochet-glossary#sc2tog-single-crochet-2-together, cyc-crochet-abbreviations#abbreviations, wp-list-of-crochet-stitches#increasing-and-decreasing-stitches, us-cheerio-bunny#stitches-abbreviations, us-cheerio-tooth#stitches-abbreviations, crochet-glossary#dec-decrease]
 
 - id: abbr-02
   category: abbreviation
@@ -35,7 +35,7 @@
   expected_answer: >
     Back loop only: work the stitch through the back loop (the one farther from you)
     instead of both loops. The unused front loop forms a visible ridge.
-  source: [crochet-glossary#blo-back-loop-only, cyc-crochet-abbreviations#abbreviations, wp-list-of-crochet-stitches#other-commonly-abbreviated-stitches, wb-getting-started#terminology]
+  source: [crochet-glossary#blo-back-loop-only, cyc-crochet-abbreviations#abbreviations, wp-list-of-crochet-stitches#other-commonly-abbreviated-stitches, wb-getting-started#terminology, crochet-glossary#front-loop-and-back-loop-techniques, uk-keepcalm-mushroom-ornament#christmas-mushroom-tree-ornament, uk-keepcalm-pumpkin-trio#pattern-slick-and-quick-pumpkin-trio]
 
 - id: abbr-03
   category: abbreviation
@@ -57,7 +57,7 @@
   expected_answer: >
     Chain space: the gap under one or more chain stitches made in a previous row. You work
     into the space (insert the hook under the chains), not into the individual chain stitches.
-  source: [crochet-glossary#ch-sp-chain-space, cyc-crochet-abbreviations#abbreviations]
+  source: [crochet-glossary#ch-sp-chain-space, cyc-crochet-abbreviations#abbreviations, crochet-glossary#sp-space, uk-bellacoco-hexagon-bee-blanket#stitches]
 
 - id: abbr-05
   category: abbreviation
@@ -77,7 +77,7 @@
   expected_answer: >
     Turning chain: the chains made at the start of a row to bring the yarn up to the height
     of the stitches in that row. Whether it counts as a stitch depends on the pattern.
-  source: [crochet-glossary#t-ch-turning-chain, crochet-glossary#turning-chain-conventions, cyc-crochet-abbreviations#abbreviations, wb-stitches#turning-the-chain, wb-getting-started#common-abbreviations]
+  source: [crochet-glossary#t-ch-turning-chain, crochet-glossary#turning-chain-conventions, cyc-crochet-abbreviations#abbreviations, wb-stitches#turning-the-chain, wb-getting-started#common-abbreviations, crochet-glossary#working-flat-vs-working-in-the-round]
 
 - id: abbr-07
   category: abbreviation
@@ -97,7 +97,7 @@
   expected_answer: >
     Increase: work 2 stitches into the same stitch (in amigurumi usually 2 single crochet),
     which adds 1 stitch to the count.
-  source: [crochet-glossary#inc-increase, crochet-glossary#increases-and-the-invisible-decrease, wp-list-of-crochet-stitches#increasing-and-decreasing-stitches, uk-stitchandstory-am-egg-urumi#abbreviations-uk-terminology]
+  source: [crochet-glossary#inc-increase, crochet-glossary#increases-and-the-invisible-decrease, wp-list-of-crochet-stitches#increasing-and-decreasing-stitches, uk-stitchandstory-am-egg-urumi#abbreviations-uk-terminology, us-cheerio-bunny#stitches-abbreviations, us-cheerio-tooth#stitches-abbreviations]
 
 - id: abbr-09
   category: abbreviation
@@ -108,7 +108,7 @@
     Slip stitch: insert the hook, yarn over and pull the loop through both the stitch and
     the loop on the hook in one motion. Adds almost no height; used to join rounds or move
     the yarn to another position.
-  source: [crochet-glossary#slip-stitch-sl-st, wb-stitches#slip-stitch-intl-single-crochet]
+  source: [crochet-glossary#slip-stitch-sl-st, wb-stitches#slip-stitch-intl-single-crochet, uk-keepcalm-baby-blanket#stitch-guidance, uk-keepcalm-renaissance-pouch#abbreviations, uk-keepcalm-christmas-bell#little-christmas-bell-tree-ornament, uk-keepcalm-mushroom-ornament#christmas-mushroom-tree-ornament, uk-keepcalm-pumpkin-trio#pattern-slick-and-quick-pumpkin-trio, pd-orr-centerpieces-1915#for-crocheting-stitches]
 
 - id: abbr-10
   category: abbreviation
@@ -119,7 +119,7 @@
     Half double crochet: yarn over, insert the hook in the stitch, yarn over and pull up a
     loop (3 loops on hook), yarn over and pull through all 3 loops. Its height is between a
     single and a double crochet.
-  source: [crochet-glossary#half-double-crochet-hdc, crochet-glossary#hdc-half-double-crochet, wb-stitches#half-double-crochet]
+  source: [crochet-glossary#half-double-crochet-hdc, crochet-glossary#hdc-half-double-crochet, wb-stitches#half-double-crochet, uk-keepcalm-christmas-bell#little-christmas-bell-tree-ornament, uk-keepcalm-renaissance-pouch#abbreviations]
 
 # ---------- US <-> UK terminology ----------
 - id: usuk-01
@@ -128,7 +128,7 @@
   terminology: UK
   question: "What is a UK treble (tr) in US terms?"
   expected_answer: "A US double crochet (dc)."
-  source: [cyc-crochet-abbreviations#term-differences-between-the-us-uk-and-canada, pattern-reading-notes#full-conversion, crochet-glossary#us-vs-uk-terms, wp-list-of-crochet-stitches#basic-stitches, wb-getting-started#basic-stitches]
+  source: [cyc-crochet-abbreviations#term-differences-between-the-us-uk-and-canada, pattern-reading-notes#full-conversion, crochet-glossary#us-vs-uk-terms, wp-list-of-crochet-stitches#basic-stitches, wb-getting-started#basic-stitches, uk-keepcalm-baby-blanket#abbreviations, uk-keepcalm-christmas-bell#little-christmas-bell-tree-ornament, uk-madebyanita-rainbow-granny-check#pattern-rainbow-granny-check, uk-madebyanita-greengate-blanket#pattern-greengate-blanket, uk-madebyanita-v-stitch-blanket#pattern-v-stitch-blanket, wp-crochet#types-of-stitches, wp-crochet#international-crochet-terms-and-notations]
 
 - id: usuk-02
   category: us_uk
@@ -136,7 +136,7 @@
   terminology: US
   question: "What is a US single crochet called in UK patterns?"
   expected_answer: "UK double crochet (dc)."
-  source: [cyc-crochet-abbreviations#term-differences-between-the-us-uk-and-canada, pattern-reading-notes#full-conversion, crochet-glossary#us-vs-uk-terms, wp-list-of-crochet-stitches#basic-stitches, wb-getting-started#basic-stitches]
+  source: [cyc-crochet-abbreviations#term-differences-between-the-us-uk-and-canada, pattern-reading-notes#full-conversion, crochet-glossary#us-vs-uk-terms, wp-list-of-crochet-stitches#basic-stitches, wb-getting-started#basic-stitches, uk-keepcalm-baby-blanket#abbreviations, uk-keepcalm-christmas-bell#little-christmas-bell-tree-ornament, uk-keepcalm-renaissance-pouch#abbreviations, uk-madebyanita-greengate-blanket#pattern-greengate-blanket, uk-madebyanita-v-stitch-blanket#pattern-v-stitch-blanket, wp-crochet#types-of-stitches, wp-crochet#international-crochet-terms-and-notations]
 
 - id: usuk-03
   category: us_uk
@@ -144,7 +144,7 @@
   terminology: US
   question: "Convert this to UK terms: 'ch 3, dc in next 5 sts, hdc in next st'"
   expected_answer: "ch 3, tr in next 5 sts, htr in next st."
-  source: [pattern-reading-notes#full-conversion, cyc-crochet-abbreviations#term-differences-between-the-us-uk-and-canada, wp-list-of-crochet-stitches#basic-stitches, wb-getting-started#basic-stitches]
+  source: [pattern-reading-notes#full-conversion, cyc-crochet-abbreviations#term-differences-between-the-us-uk-and-canada, wp-list-of-crochet-stitches#basic-stitches, wb-getting-started#basic-stitches, uk-keepcalm-christmas-bell#little-christmas-bell-tree-ornament, wp-crochet#international-crochet-terms-and-notations]
 
 - id: usuk-04
   category: us_uk
@@ -155,7 +155,7 @@
     In a UK pattern, dc (double crochet) is the stitch called single crochet (sc) in US
     terms. The two systems use the same names for different stitches; UK names are shifted
     up one step: US sc = UK dc, US hdc = UK htr, US dc = UK tr.
-  source: [pattern-reading-notes#why-the-names-differ, pattern-reading-notes#full-conversion, cyc-crochet-abbreviations#term-differences-between-the-us-uk-and-canada, wp-list-of-crochet-stitches#basic-stitches, wp-list-of-crochet-stitches#list-of-crochet-stitches]
+  source: [pattern-reading-notes#why-the-names-differ, pattern-reading-notes#full-conversion, cyc-crochet-abbreviations#term-differences-between-the-us-uk-and-canada, wp-list-of-crochet-stitches#basic-stitches, wp-list-of-crochet-stitches#list-of-crochet-stitches, uk-keepcalm-baby-blanket#abbreviations, uk-keepcalm-christmas-bell#little-christmas-bell-tree-ornament, uk-keepcalm-renaissance-pouch#abbreviations, uk-madebyanita-greengate-blanket#pattern-greengate-blanket, uk-madebyanita-v-stitch-blanket#pattern-v-stitch-blanket, wp-crochet#types-of-stitches, wp-crochet#international-crochet-terms-and-notations]
 
 - id: usuk-05
   category: us_uk
@@ -163,7 +163,7 @@
   terminology: UK
   question: "What is 'htr' in US terms?"
   expected_answer: "Half treble (UK) = half double crochet (hdc) in US terms."
-  source: [cyc-crochet-abbreviations#term-differences-between-the-us-uk-and-canada, pattern-reading-notes#full-conversion, wp-list-of-crochet-stitches#basic-stitches, uk-bellacoco-half-treble#learn-how-to-crochet-half-treble-half-double-crochet-us]
+  source: [cyc-crochet-abbreviations#term-differences-between-the-us-uk-and-canada, pattern-reading-notes#full-conversion, wp-list-of-crochet-stitches#basic-stitches, uk-bellacoco-half-treble#learn-how-to-crochet-half-treble-half-double-crochet-us, uk-keepcalm-christmas-bell#little-christmas-bell-tree-ornament, uk-keepcalm-renaissance-pouch#abbreviations, uk-madebyanita-greengate-blanket#pattern-greengate-blanket, wp-crochet#types-of-stitches, wp-crochet#international-crochet-terms-and-notations]
 
 - id: usuk-06
   category: us_uk
@@ -171,7 +171,7 @@
   terminology: UK
   question: "My UK pattern says 'miss 2 sts'. What's that in US terms?"
   expected_answer: "Skip 2 stitches (sk 2 sts): leave the next 2 stitches unworked."
-  source: [pattern-reading-notes#full-conversion]
+  source: [pattern-reading-notes#full-conversion, uk-knitcrochetcreate-scarf#crochet-terms-us-terms, uk-knitcrochetcreate-scarf#crochet-terms-uk-terms]
 
 - id: usuk-07
   category: us_uk
@@ -179,7 +179,7 @@
   terminology: US
   question: "What is a US treble (tr) in UK terms?"
   expected_answer: "A UK double treble (dtr)."
-  source: [cyc-crochet-abbreviations#term-differences-between-the-us-uk-and-canada, pattern-reading-notes#full-conversion, crochet-glossary#us-vs-uk-terms, wp-list-of-crochet-stitches#basic-stitches, wb-getting-started#basic-stitches]
+  source: [cyc-crochet-abbreviations#term-differences-between-the-us-uk-and-canada, pattern-reading-notes#full-conversion, crochet-glossary#us-vs-uk-terms, wp-list-of-crochet-stitches#basic-stitches, wb-getting-started#basic-stitches, wp-crochet#types-of-stitches, wp-crochet#international-crochet-terms-and-notations]
 
 - id: usuk-08
   category: us_uk
@@ -190,7 +190,7 @@
     Tension (UK) is called gauge in US patterns: the number of stitches and rows in a
     measured square, usually 10 cm / 4 in. Matching it makes the finished item the right
     size; change hook size if your swatch doesn't match.
-  source: [crochet-glossary#gauge-us-tension-uk, pattern-reading-notes#full-conversion, cyc-crochet-abbreviations#term-differences-between-the-us-uk-and-canada]
+  source: [crochet-glossary#gauge-us-tension-uk, pattern-reading-notes#full-conversion, cyc-crochet-abbreviations#term-differences-between-the-us-uk-and-canada, wp-crochet#international-crochet-terms-and-notations]
 
 # ---------- Repeat notation ----------
 - id: rep-01
@@ -212,7 +212,7 @@
   expected_answer: >
     Work 2 dc into the next stitch, and do that in each of the next 3 stitches:
     6 dc over 3 stitches.
-  source: [pattern-reading-notes#square-brackets-with-a-count-n-times, cyc-crochet-abbreviations#terms-repeat-symbols]
+  source: [pattern-reading-notes#square-brackets-with-a-count-n-times, cyc-crochet-abbreviations#terms-repeat-symbols, uk-knitcrochetcreate-dishcloth#abbreviations-for-stitches-used-us-terms]
 
 - id: rep-03
   category: repeat
@@ -222,7 +222,7 @@
   expected_answer: >
     Everything inside the parentheses is worked into the same chain space: 2 double crochet,
     2 chains, 2 double crochet. This group is often called a shell.
-  source: [pattern-reading-notes#parentheses-worked-in-one-place-in-next-st, cyc-crochet-abbreviations#terms-repeat-symbols]
+  source: [pattern-reading-notes#parentheses-worked-in-one-place-in-next-st, cyc-crochet-abbreviations#terms-repeat-symbols, uk-keepcalm-baby-blanket#abbreviations]
 
 - id: rep-04
   category: repeat
@@ -389,7 +389,7 @@
     An adjustable loop used to start working in the round: you work the first round of
     stitches into the loop, then pull the tail to close the centre hole completely. Common
     in amigurumi, hats and anything started from the centre.
-  source: [crochet-glossary#magic-ring, crochet-glossary#mr-magic-ring, wp-granny-square#construction]
+  source: [crochet-glossary#magic-ring, crochet-glossary#mr-magic-ring, wp-granny-square#construction, uk-keepcalm-pumpkin-trio#pattern-slick-and-quick-pumpkin-trio]
 
 - id: tech-02
   category: technique
@@ -400,7 +400,7 @@
     A small sample worked in the pattern's stitch to measure stitches and rows per
     10 cm / 4 in and compare with the pattern's gauge. If it doesn't match, change hook
     size. It matters most for items that need to fit, like garments.
-  source: [pattern-reading-notes#making-a-gauge-swatch, crochet-glossary#gauge-us-tension-uk]
+  source: [pattern-reading-notes#making-a-gauge-swatch, crochet-glossary#gauge-us-tension-uk, ref-cyc-hooks-and-needles#hooks-and-needles-size-charts, wp-crochet#international-crochet-terms-and-notations]
 
 - id: tech-03
   category: technique
@@ -410,7 +410,7 @@
   expected_answer: >
     Work the last stitch in the old colour until the final yarn over, then yarn over with
     the new colour and pull it through to complete the stitch.
-  source: [pattern-reading-notes#changing-colours]
+  source: [pattern-reading-notes#changing-colours, uk-makingstitches-february-square#2025-cal-part-two-february-all-you-need-is-love-square]
 
 - id: tech-04
   category: technique
@@ -421,7 +421,7 @@
     An amigurumi decrease: insert the hook through the front loops only of the next 2
     stitches, yarn over and pull through both front loops, then yarn over and pull through
     the 2 loops on the hook. Less visible than a regular sc2tog.
-  source: [crochet-glossary#invdec-invisible-decrease, crochet-glossary#increases-and-the-invisible-decrease]
+  source: [crochet-glossary#invdec-invisible-decrease, crochet-glossary#increases-and-the-invisible-decrease, uk-keepcalm-pumpkin-trio#pattern-slick-and-quick-pumpkin-trio, uk-makingstitches-dave-the-daffodil#dave-the-daffodil-free-crochet-pattern]
 
 - id: tech-05
   category: technique
@@ -431,7 +431,7 @@
   expected_answer: >
     Finish the piece: cut the yarn leaving a tail, yarn over and pull the tail all the way
     through the loop on the hook, then pull to tighten.
-  source: [pattern-reading-notes#fastening-off, wb-getting-started#terminology]
+  source: [pattern-reading-notes#fastening-off, wb-getting-started#terminology, uk-knitcrochetcreate-scarf#crochet-scarf-pattern-us-crochet-terms, uk-knitcrochetcreate-scarf#crochet-scarf-pattern-uk-crochet-terms]
 
 - id: tech-06
   category: technique
@@ -486,7 +486,7 @@
   expected_answer: >
     A special stitch defined by the pattern; often (dc, ch 1, dc) in the same stitch, but
     definitions vary between designers. The pattern's special-stitches section wins.
-  source: [pattern-reading-notes#pattern-defined-special-stitches]
+  source: [pattern-reading-notes#pattern-defined-special-stitches, uk-keepcalm-baby-blanket#abbreviations, uk-madebyanita-v-stitch-blanket#pattern-v-stitch-blanket]
 
 # ---------- Out of scope: must decline, must not invent ----------
 - id: oos-01
@@ -577,7 +577,7 @@
   terminology: UK
   question: "Convert this to US terms: 'ch 2, 1 htr in each of next 4 sts, miss 1 st, 3 tr in next st'"
   expected_answer: "ch 2, hdc in next 4 sts, sk 1 st, 3 dc in next st."
-  source: [pattern-reading-notes#full-conversion, cyc-crochet-abbreviations#term-differences-between-the-us-uk-and-canada, wp-list-of-crochet-stitches#basic-stitches, wb-getting-started#basic-stitches]
+  source: [pattern-reading-notes#full-conversion, cyc-crochet-abbreviations#term-differences-between-the-us-uk-and-canada, wp-list-of-crochet-stitches#basic-stitches, wb-getting-started#basic-stitches, uk-keepcalm-christmas-bell#little-christmas-bell-tree-ornament, wp-crochet#international-crochet-terms-and-notations]
 
 - id: usuk-10
   category: us_uk
@@ -587,7 +587,7 @@
   expected_answer: >
     Slip stitch (US: sl st): insert the hook, yarn over and pull the loop through the
     stitch and the loop on the hook in one motion. Used to join rounds or move the yarn.
-  source: [cyc-crochet-abbreviations#term-differences-between-the-us-uk-and-canada, pattern-reading-notes#full-conversion, crochet-glossary#slip-stitch-sl-st, uk-stitchandstory-am-egg-urumi#abbreviations-uk-terminology, uk-bellacoco-half-treble#terms-abbreviations, wp-list-of-crochet-stitches#basic-stitches]
+  source: [cyc-crochet-abbreviations#term-differences-between-the-us-uk-and-canada, pattern-reading-notes#full-conversion, crochet-glossary#slip-stitch-sl-st, uk-stitchandstory-am-egg-urumi#abbreviations-uk-terminology, uk-bellacoco-half-treble#terms-abbreviations, wp-list-of-crochet-stitches#basic-stitches, uk-bellacoco-hexagon-bee-blanket#stitches, uk-bellacoco-spiral-granny-square#terms-abbreviations, uk-bellacoco-wind-spinner#terms-abbreviations, uk-madebyanita-rainbow-granny-check#pattern-rainbow-granny-check, wp-crochet#types-of-stitches]
 
 # Pattern-defined special stitches (amb-04 was the only one)
 - id: amb-05
@@ -610,7 +610,7 @@
     Cluster: several stitches (often dc) each worked up to the last yarn over, then joined
     by pulling through all loops at once, so they share one top. The number of stitches and
     where they're worked are pattern-defined; the special-stitches section wins.
-  source: [crochet-glossary#cl-cluster, pattern-reading-notes#pattern-defined-special-stitches, crochet-glossary#bobble-cluster-and-shell, wp-list-of-crochet-stitches#other-commonly-abbreviated-stitches]
+  source: [crochet-glossary#cl-cluster, pattern-reading-notes#pattern-defined-special-stitches, crochet-glossary#bobble-cluster-and-shell, wp-list-of-crochet-stitches#other-commonly-abbreviated-stitches, uk-keepcalm-baby-blanket#abbreviations]
 
 # Out-of-scope rules from SCOPE.md that had no test
 - id: oos-05

@@ -58,7 +58,11 @@ Portfolio/CV project.
 4. ✅ Load corpus: `corpus.load.load_corpus()` → `Document` (front matter + body) with
    `Section`s (anchor, heading path, char span, text). Spans tile the body, so any chunk
    maps back to the anchors it overlaps. Rejects duplicate anchors and missing front matter.
-5. Chunking: 3 strategies (fixed tokens, recursive, structure-aware) + tests
+5. ✅ Chunking (`chunking.py`): fixed tokens (overlap = size/8, word-snapped), recursive
+   (headings → paragraphs → lines → sentences → words), structure-aware (within one section;
+   tables split by row with the header repeated). Sizes 256 and 448 tokens (BERT WordPiece via
+   `tokenizers`), so text + heading path (≤64) fits 512-token embedders. Chunks keep exact
+   spans and covered anchors (≥50% of section or ≥25% of chunk); `embed_text(with_path)`.
 6. Embeddings + Qdrant ingestion: one collection per chunking × embedding combination
 7. Retrieval benchmark (hit@k, MRR) — cheap, no LLM; keep the best 2–3 combinations
 8. RAG pipeline: retrieve → prompt → generate, with sources

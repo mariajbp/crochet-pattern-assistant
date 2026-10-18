@@ -17,6 +17,12 @@ FRONT_MATTER = re.compile(r"\A---\n(.*?)\n---\n", re.S)
 # shortcut: a '#' line inside a code fence would count as a heading; the corpus has no
 # fences (checked), handle them if code blocks are ever added.
 HEADING = re.compile(r"^(#{1,6}) (.+?)\s*$", re.M)
+# bold markup comes in pairs around text; a lone '**' is crochet notation ("ending last rep at **")
+BOLD = re.compile(r"\*\*(\S(?:.*?\S)?)\*\*")
+
+
+def unbold(heading: str) -> str:
+    return BOLD.sub(r"\1", heading).strip()
 
 
 @dataclass(frozen=True)
@@ -51,7 +57,7 @@ def parse_document(raw: str) -> Document:
             Section(doc_id, (), 0, headings[0].start(), text[: headings[0].start()].strip())
         )
     for i, h in enumerate(headings):
-        level, title = len(h[1]), h[2].replace("**", "").strip()
+        level, title = len(h[1]), unbold(h[2])
         while stack and stack[-1][0] >= level:
             stack.pop()
         stack.append((level, title))
