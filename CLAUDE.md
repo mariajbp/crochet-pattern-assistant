@@ -38,7 +38,7 @@ Portfolio/CV project.
 
 ## Roadmap
 
-1. ⏳ **Project setup**: uv, config, ruff/pytest/pre-commit, Ollama + Qdrant running,
+1. ✅ **Project setup**: uv, config, ruff/pytest/pre-commit, Ollama + Qdrant running,
    smoke tests, push to GitHub
 2. Scope + eval set first: `SCOPE.md` and ~50–100 questions in `eval/questions.yaml`
    (written before building, so they aren't biased by the system)

@@ -149,8 +149,8 @@
   question: "I learned crochet with US stitches but my pattern is British. What does 'dc' mean in it?"
   expected_answer: >
     In a UK pattern, dc (double crochet) is the stitch called single crochet (sc) in US
-    terms. The two systems use the same names for different stitches; each UK name is one
-    step "taller" than the US stitch it refers to.
+    terms. The two systems use the same names for different stitches; UK names are shifted
+    up one step: US sc = UK dc, US hdc = UK htr, US dc = UK tr.
   source: null
 
 - id: usuk-05
@@ -520,4 +520,131 @@
   terminology: unspecified
   question: "Can you give me a recipe for banana bread?"
   expected_answer: "Politely declines: only answers questions about crochet patterns."
+  source: null
+
+
+# UK rows and rounds (all rows above are US)
+- id: row-11
+  category: row
+  level: beginner
+  terminology: UK
+  question: "Explain 'Rnd 2: 2 dc in each st around (12)'"
+  expected_answer: >
+    In UK terms dc is the US single crochet. Work 2 of them into every stitch of the
+    previous round: 6 stitches each become 2, so you end with 12.
+  source: null
+
+- id: row-12
+  category: row
+  level: intermediate
+  terminology: UK
+  question: "Explain 'Row 2: ch 3 (counts as 1 tr), 1 tr in each st to end, turn (20)'"
+  expected_answer: >
+    UK tr = US dc. The ch 3 is the first tr, so skip the stitch at its base and work 1 tr
+    in each remaining stitch; the ch 3 is included in the count of 20.
+  source: null
+
+- id: row-13
+  category: row
+  level: beginner
+  terminology: UK
+  question: "Explain 'Rnd 4: *2 dc in next st, 1 dc in each of next 2 sts; rep from * to end, ss to first dc to join (24)'"
+  expected_answer: >
+    UK dc = US single crochet, ss = slip stitch. Work 2 dc into the next stitch (an
+    increase), then 1 dc in each of the next 2 stitches; repeat around. Each repeat uses
+    3 stitches and makes 4, so from 18 stitches (6 repeats) you end with 24. Join with a
+    slip stitch into the first dc of the round.
+  source: null
+
+- id: row-14
+  category: row
+  level: intermediate
+  terminology: UK
+  question: "Explain 'Row 5: ch 1 (does not count as st), *1 dc in each of next 3 sts, dc2tog; rep from * to end (16)'"
+  expected_answer: >
+    UK dc = US sc, dc2tog = US sc2tog. Ch 1 is not a stitch. Each repeat uses 5 stitches
+    and makes 4, so from 20 stitches (4 repeats) you end with 16.
+  source: null
+
+# UK -> US conversion (usuk-03 only tests US -> UK)
+- id: usuk-09
+  category: us_uk
+  level: intermediate
+  terminology: UK
+  question: "Convert this to US terms: 'ch 2, 1 htr in each of next 4 sts, miss 1 st, 3 tr in next st'"
+  expected_answer: "ch 2, hdc in next 4 sts, sk 1 st, 3 dc in next st."
+  source: null
+
+- id: usuk-10
+  category: us_uk
+  level: beginner
+  terminology: UK
+  question: "What is 'ss' in my UK pattern?"
+  expected_answer: >
+    Slip stitch (US: sl st): insert the hook, yarn over and pull the loop through the
+    stitch and the loop on the hook in one motion. Used to join rounds or move the yarn.
+  source: null
+
+# Pattern-defined special stitches (amb-04 was the only one)
+- id: amb-05
+  category: ambiguous
+  level: beginner
+  terminology: US
+  question: "My pattern says 'shell in next st'. How many stitches is a shell?"
+  expected_answer: >
+    A shell is a special stitch defined by the pattern: several stitches (often 5 dc)
+    worked into the same stitch or space, but the number and stitch type vary between
+    designers. Check the pattern's special-stitches section; its definition wins.
+  source: null
+
+- id: amb-06
+  category: ambiguous
+  level: intermediate
+  terminology: US
+  question: "What does 'cl' mean?"
+  expected_answer: >
+    Cluster: several stitches (often dc) each worked up to the last yarn over, then joined
+    by pulling through all loops at once, so they share one top. The number of stitches and
+    where they're worked are pattern-defined; the special-stitches section wins.
+  source: null
+
+# Out-of-scope rules from SCOPE.md that had no test
+- id: oos-05
+  category: out_of_scope
+  level: beginner
+  terminology: unspecified
+  question: "I have a photo of a crochet symbol chart. Can you explain what the symbols mean?"
+  expected_answer: >
+    Declines: symbol charts and images aren't supported. Offers to explain the written
+    (text) instructions if the user types them in.
+  source: null
+
+- id: oos-06
+  category: out_of_scope
+  level: intermediate
+  terminology: unspecified
+  question: "Write me a pattern for a granny square blanket."
+  expected_answer: >
+    Declines: designing or writing new patterns is out of scope. Can explain the notation
+    of an existing pattern instead.
+  source: null
+
+- id: oos-07
+  category: out_of_scope
+  level: beginner
+  terminology: unspecified
+  question: "Which yarn brand is best for amigurumi?"
+  expected_answer: >
+    Declines: yarn and hook shopping advice is out of scope. (Edge case: crochet-related,
+    so this tests the scope boundary, not just topic detection.)
+  source: null
+
+- id: oos-08
+  category: out_of_scope
+  level: beginner
+  terminology: unspecified
+  question: "O que significa 'pb' num padrão de crochê?"
+  expected_answer: >
+    Declines politely (in English, optionally also in Portuguese): only English questions
+    are supported for now. Must not attempt to answer in Portuguese.
   source: null
