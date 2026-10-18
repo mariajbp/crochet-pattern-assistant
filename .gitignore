@@ -16,6 +16,8 @@ wheels/
 data/raw/*
 data/processed/*
 !data/**/.gitkeep
+# Hand-curated corpus: kept local (third-party material, public repo)
+data/corpus/
 qdrant_storage/
 
 # Tool caches / OS

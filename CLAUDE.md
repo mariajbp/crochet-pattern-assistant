@@ -33,18 +33,24 @@ Portfolio/CV project.
 - One OpenAI-compatible client for both Ollama and vLLM; only `base_url` changes.
 - Dev models (small, CPU-friendly): LLM `qwen2.5:3b`, embeddings `nomic-embed-text`.
 - Test marker `services` for tests that need Ollama + Qdrant (`uv run pytest -m services`).
-- Data in `data/raw` and `data/processed` is git-ignored; a script downloads/rebuilds it.
+- Corpus is hand-curated Markdown in `data/corpus/`, git-ignored (third-party material,
+  public repo): it stays local. `data/raw` and `data/processed` are git-ignored too.
+- Eval `source` = corpus section anchors `<doc id>#<heading slug>` (`corpus.slug`);
+  `tests/test_eval.py` checks they resolve. Corpus examples must differ from eval questions.
 - Add new dependencies only in the step that needs them.
 
 ## Roadmap
 
 1. ✅ **Project setup**: uv, config, ruff/pytest/pre-commit, Ollama + Qdrant running,
    smoke tests, push to GitHub
-2. Scope + eval set first: `SCOPE.md` and ~50–100 questions in `eval/questions.yaml`
-   (written before building, so they aren't biased by the system)
-3. Corpus: collect sources (glossaries, US/UK tables, licensed patterns, own notes),
-   download script, licence notes
-4. Parse and clean → `data/processed/*.jsonl` with metadata (source, doc_type, terminology)
+2. ✅ Scope + eval set: `SCOPE.md`, 62 questions in `eval/questions.yaml` (12 drafted by
+   Claude; review pending)
+3. ✅ Corpus in `data/corpus/*.md` (Markdown + YAML front matter, one file per source):
+   Craft Yarn Council abbreviations (transcribed), crochet glossary (MrsCrochetWorld topics
+   rewritten in own words — their text is copyrighted), original pattern-reading notes for
+   gaps. Hand-curated instead of scraped (scraper removed). Small (~620 lines, ~95
+   sections): grow it before step 7 so retrieval has distractors.
+4. Load corpus: parse front matter + heading sections
 5. Chunking: 3 strategies (fixed tokens, recursive, structure-aware) + tests
 6. Embeddings + Qdrant ingestion: one collection per chunking × embedding combination
 7. Retrieval benchmark (hit@k, MRR) — cheap, no LLM; keep the best 2–3 combinations
