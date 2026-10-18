@@ -1,0 +1,28 @@
+# Pages scraped into the RAG corpus.
+#
+# Raw HTML (data/raw/) and parsed records (data/processed/) are git-ignored: the text
+# belongs to its publishers, it's only used locally for this learning project, and the
+# assistant cites the source URL in its answers.
+#
+# Per source:
+#   start_heading   text of the heading where the real content starts (h1 preferred)
+#   stop_headings   stop at the first heading starting with one of these (marketing, footer)
+#   drop_patterns   regexes; paragraphs matching them are skipped (navigation leftovers)
+
+sources:
+  - id: cyc-crochet-abbreviations
+    url: https://www.craftyarncouncil.com/standards/crochet-abbreviations
+    publisher: Craft Yarn Council
+    terminology: US          # definitions are US; the page also has a US/UK table
+    start_heading: Crochet Abbreviations Master List
+    stop_headings: [Industry Standards]
+    drop_patterns: ['^Return to top$', '^Also on this page']
+
+  - id: mcw-crochet-glossary
+    # tracking parameter (?srsltid=...) removed from the link
+    url: https://mrscrochetworld.com/pages/crochet-glossary
+    publisher: MrsCrochetWorld
+    terminology: US
+    start_heading: Crochet Glossary
+    stop_headings: [Ready to put this crochet glossary to work]
+    drop_patterns: ['^🎁', '^Written by']

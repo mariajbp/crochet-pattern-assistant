@@ -1,0 +1,523 @@
+# Evaluation set (test set) for the Crochet Pattern Assistant.
+#
+# Fields:
+#   id             unique id, prefix = category
+#   category       abbreviation | us_uk | repeat | row | technique | ambiguous | out_of_scope
+#   level          beginner (complete explanation) | intermediate (notation only, short)
+#   terminology    US | UK | unspecified  (what the question's pattern text uses)
+#   question       what the user asks
+#   expected_answer  the key facts a correct answer must contain (the judge checks these)
+#   source         document that contains the answer; filled in step 3 (corpus)
+#
+# Written before collecting documents, so the questions aren't biased by the corpus.
+
+# ---------- Single abbreviations ----------
+- id: abbr-01
+  category: abbreviation
+  level: beginner
+  terminology: US
+  question: "What does 'sc2tog' mean?"
+  expected_answer: >
+    Single crochet 2 together, a decrease that turns 2 stitches into 1. Insert the hook in
+    the next stitch, yarn over and pull up a loop; repeat in the following stitch
+    (3 loops on hook); yarn over and pull through all 3 loops.
+  source: null
+
+- id: abbr-02
+  category: abbreviation
+  level: intermediate
+  terminology: US
+  question: "What does BLO mean?"
+  expected_answer: >
+    Back loop only: work the stitch through the back loop (the one farther from you)
+    instead of both loops. The unused front loop forms a visible ridge.
+  source: null
+
+- id: abbr-03
+  category: abbreviation
+  level: beginner
+  terminology: US
+  question: "What is FPdc?"
+  expected_answer: >
+    Front post double crochet: a double crochet worked around the post (the vertical body)
+    of the stitch below instead of into its top loops. Yarn over, insert the hook from front
+    to back to front around the post, then finish like a normal dc. The stitch is pushed
+    forward, used for ribbing and texture.
+  source: null
+
+- id: abbr-04
+  category: abbreviation
+  level: beginner
+  terminology: US
+  question: "What does 'ch-sp' mean in a pattern?"
+  expected_answer: >
+    Chain space: the gap under one or more chain stitches made in a previous row. You work
+    into the space (insert the hook under the chains), not into the individual chain stitches.
+  source: null
+
+- id: abbr-05
+  category: abbreviation
+  level: intermediate
+  terminology: US
+  question: "What does 'sk' mean?"
+  expected_answer: >
+    Skip: leave the indicated stitch(es) unworked and continue in the next one.
+    UK patterns usually say "miss".
+  source: null
+
+- id: abbr-06
+  category: abbreviation
+  level: beginner
+  terminology: US
+  question: "What is a 'tch'?"
+  expected_answer: >
+    Turning chain: the chains made at the start of a row to bring the yarn up to the height
+    of the stitches in that row. Whether it counts as a stitch depends on the pattern.
+  source: null
+
+- id: abbr-07
+  category: abbreviation
+  level: intermediate
+  terminology: US
+  question: "What does 'yo' stand for?"
+  expected_answer: >
+    Yarn over: wrap the yarn over the hook from back to front. UK patterns may write
+    yrh (yarn round hook) or yoh (yarn over hook).
+  source: null
+
+- id: abbr-08
+  category: abbreviation
+  level: beginner
+  terminology: US
+  question: "What does 'inc' mean in an amigurumi pattern?"
+  expected_answer: >
+    Increase: work 2 stitches into the same stitch (in amigurumi usually 2 single crochet),
+    which adds 1 stitch to the count.
+  source: null
+
+- id: abbr-09
+  category: abbreviation
+  level: intermediate
+  terminology: US
+  question: "What is a 'sl st'?"
+  expected_answer: >
+    Slip stitch: insert the hook, yarn over and pull the loop through both the stitch and
+    the loop on the hook in one motion. Adds almost no height; used to join rounds or move
+    the yarn to another position.
+  source: null
+
+- id: abbr-10
+  category: abbreviation
+  level: beginner
+  terminology: US
+  question: "My pattern says 'hdc'. How do I make it?"
+  expected_answer: >
+    Half double crochet: yarn over, insert the hook in the stitch, yarn over and pull up a
+    loop (3 loops on hook), yarn over and pull through all 3 loops. Its height is between a
+    single and a double crochet.
+  source: null
+
+# ---------- US <-> UK terminology ----------
+- id: usuk-01
+  category: us_uk
+  level: intermediate
+  terminology: UK
+  question: "What is a UK treble (tr) in US terms?"
+  expected_answer: "A US double crochet (dc)."
+  source: null
+
+- id: usuk-02
+  category: us_uk
+  level: intermediate
+  terminology: US
+  question: "What is a US single crochet called in UK patterns?"
+  expected_answer: "UK double crochet (dc)."
+  source: null
+
+- id: usuk-03
+  category: us_uk
+  level: intermediate
+  terminology: US
+  question: "Convert this to UK terms: 'ch 3, dc in next 5 sts, hdc in next st'"
+  expected_answer: "ch 3, tr in next 5 sts, htr in next st."
+  source: null
+
+- id: usuk-04
+  category: us_uk
+  level: beginner
+  terminology: UK
+  question: "I learned crochet with US stitches but my pattern is British. What does 'dc' mean in it?"
+  expected_answer: >
+    In a UK pattern, dc (double crochet) is the stitch called single crochet (sc) in US
+    terms. The two systems use the same names for different stitches; each UK name is one
+    step "taller" than the US stitch it refers to.
+  source: null
+
+- id: usuk-05
+  category: us_uk
+  level: intermediate
+  terminology: UK
+  question: "What is 'htr' in US terms?"
+  expected_answer: "Half treble (UK) = half double crochet (hdc) in US terms."
+  source: null
+
+- id: usuk-06
+  category: us_uk
+  level: intermediate
+  terminology: UK
+  question: "My UK pattern says 'miss 2 sts'. What's that in US terms?"
+  expected_answer: "Skip 2 stitches (sk 2 sts): leave the next 2 stitches unworked."
+  source: null
+
+- id: usuk-07
+  category: us_uk
+  level: intermediate
+  terminology: US
+  question: "What is a US treble (tr) in UK terms?"
+  expected_answer: "A UK double treble (dtr)."
+  source: null
+
+- id: usuk-08
+  category: us_uk
+  level: beginner
+  terminology: UK
+  question: "My UK pattern mentions 'tension'. What does that mean?"
+  expected_answer: >
+    Tension (UK) is called gauge in US patterns: the number of stitches and rows in a
+    measured square, usually 10 cm / 4 in. Matching it makes the finished item the right
+    size; change hook size if your swatch doesn't match.
+  source: null
+
+# ---------- Repeat notation ----------
+- id: rep-01
+  category: repeat
+  level: beginner
+  terminology: US
+  question: "What does the * mean in '*sc in next st, ch 1, sk 1 st; rep from * across'?"
+  expected_answer: >
+    The asterisk marks where the repeated section starts. Work the instructions after it
+    (sc in next stitch, chain 1, skip 1 stitch), then go back to the * and repeat them until
+    you reach the end of the row.
+  source: null
+
+- id: rep-02
+  category: repeat
+  level: intermediate
+  terminology: US
+  question: "What does '[2 dc in next st] 3 times' mean?"
+  expected_answer: >
+    Work 2 dc into the next stitch, and do that in each of the next 3 stitches:
+    6 dc over 3 stitches.
+  source: null
+
+- id: rep-03
+  category: repeat
+  level: beginner
+  terminology: US
+  question: "What does '(2 dc, ch 2, 2 dc) in next ch-sp' mean?"
+  expected_answer: >
+    Everything inside the parentheses is worked into the same chain space: 2 double crochet,
+    2 chains, 2 double crochet. This group is often called a shell.
+  source: null
+
+- id: rep-04
+  category: repeat
+  level: beginner
+  terminology: US
+  question: "What does the number in parentheses at the end of a round mean, like '(24)'?"
+  expected_answer: >
+    The stitch count: how many stitches you should have at the end of that row or round.
+    Use it to check your work.
+  source: null
+
+- id: rep-05
+  category: repeat
+  level: intermediate
+  terminology: US
+  question: "What does 'rep from * to last 2 sts, sc in last 2 sts' mean?"
+  expected_answer: >
+    Keep repeating the section after the * until only 2 stitches are left unworked,
+    then work 1 sc in each of those 2 stitches.
+  source: null
+
+- id: rep-06
+  category: repeat
+  level: intermediate
+  terminology: US
+  question: "What does 'ending last rep at **' mean in '*dc in next 3 sts, **ch 1, sk 1 st; rep from * across, ending last rep at **'?"
+  expected_answer: >
+    On the final repeat, stop when you reach the **: work only the dc in the next 3 stitches
+    and skip the ch 1, sk 1 part.
+  source: null
+
+- id: rep-07
+  category: repeat
+  level: beginner
+  terminology: US
+  question: "What does 'rep Rnds 3-5 twice more' mean?"
+  expected_answer: >
+    Work rounds 3, 4 and 5 again, two more times. Together with the first time,
+    that section is worked 3 times in total.
+  source: null
+
+- id: rep-08
+  category: repeat
+  level: intermediate
+  terminology: US
+  question: "Is 'rep from * 4 more times' the same as 'rep from * 4 times'?"
+  expected_answer: >
+    "4 more times" means 4 repeats after the first one, so 5 in total. "4 times" is
+    ambiguous: designers use it for either 4 or 5 in total. Use the stitch count to decide.
+  source: null
+
+# ---------- Full rows and rounds ----------
+- id: row-01
+  category: row
+  level: beginner
+  terminology: US
+  question: "Explain 'Rnd 1: 6 sc in MR (6)'"
+  expected_answer: >
+    Make a magic ring, work 6 single crochet into it, then pull the tail to close the
+    centre. You have 6 stitches at the end of the round.
+  source: null
+
+- id: row-02
+  category: row
+  level: beginner
+  terminology: US
+  question: "Explain 'Rnd 2: inc in each st around (12)'"
+  expected_answer: >
+    Work 2 sc into every stitch of the previous round. 6 stitches each become 2,
+    so you end with 12.
+  source: null
+
+- id: row-03
+  category: row
+  level: intermediate
+  terminology: US
+  question: "Explain 'Rnd 3: *sc in next st, inc in next st* around (18)'"
+  expected_answer: >
+    Alternate 1 sc and 1 increase all the way around: the pair is repeated 6 times,
+    adding 6 stitches, for 18.
+  source: null
+
+- id: row-04
+  category: row
+  level: beginner
+  terminology: US
+  question: "Explain 'Rnd 3: *sc in next st, inc in next st* around (18)'"
+  expected_answer: >
+    Work 1 single crochet in the next stitch, then 2 single crochet in the stitch after
+    (the increase). Repeat that pair around the whole round. From 12 stitches you work the
+    pair 6 times, adding 6 stitches, so you end with 18.
+  source: null
+
+- id: row-05
+  category: row
+  level: intermediate
+  terminology: US
+  question: "Explain 'Rnd 4: *sc in next 2 sts, inc* around (24)'"
+  expected_answer: >
+    1 sc in each of the next 2 stitches, then an increase; repeat 6 times around:
+    18 -> 24 stitches.
+  source: null
+
+- id: row-06
+  category: row
+  level: beginner
+  terminology: US
+  question: "Explain 'Row 1: sc in 2nd ch from hook and in each ch across, turn (20)'"
+  expected_answer: >
+    Skip the first chain next to the hook and work a single crochet in the second chain,
+    then 1 sc in every remaining chain. Turn the work at the end. You should have 20 sc,
+    so the foundation chain had 21 chains.
+  source: null
+
+- id: row-07
+  category: row
+  level: intermediate
+  terminology: US
+  question: "Explain 'Row 2: ch 3 (counts as dc), dc in next st and in each st across, turn (20)'"
+  expected_answer: >
+    The ch 3 is the first dc, so don't work into the first stitch at its base; start with a
+    dc in the next stitch and work 1 dc in each stitch to the end. The ch 3 is included in
+    the count of 20.
+  source: null
+
+- id: row-08
+  category: row
+  level: beginner
+  terminology: US
+  question: "Explain 'Rnd 8: *sc in next 2 sts, sc2tog* around (18)'"
+  expected_answer: >
+    Work 1 single crochet in each of the next 2 stitches, then a decrease (sc2tog) over the
+    following 2 stitches. Repeat around. Each repeat uses 4 stitches and makes 3, so from 24
+    stitches (6 repeats) you end with 18.
+  source: null
+
+- id: row-09
+  category: row
+  level: intermediate
+  terminology: US
+  question: "Explain 'Row 3: ch 1, sc in BLO across, turn'"
+  expected_answer: >
+    Ch 1 (not counted as a stitch), then 1 sc in the back loop only of each stitch to the
+    end of the row; turn. Creates horizontal ridges (ribbing effect when repeated).
+  source: null
+
+- id: row-10
+  category: row
+  level: intermediate
+  terminology: US
+  question: "Explain 'Rnd 5: sl st to first sc to join, ch 1, sc in same st and in each st around'"
+  expected_answer: >
+    Join the round with a slip stitch into the first sc, ch 1 (not counted), then work the
+    first sc into the same stitch as the join and 1 sc in each stitch around.
+  source: null
+
+# ---------- Techniques referenced by notation ----------
+- id: tech-01
+  category: technique
+  level: beginner
+  terminology: unspecified
+  question: "What is a magic ring and when do I use it?"
+  expected_answer: >
+    An adjustable loop used to start working in the round: you work the first round of
+    stitches into the loop, then pull the tail to close the centre hole completely. Common
+    in amigurumi, hats and anything started from the centre.
+  source: null
+
+- id: tech-02
+  category: technique
+  level: beginner
+  terminology: unspecified
+  question: "What is a gauge swatch and why should I make one?"
+  expected_answer: >
+    A small sample worked in the pattern's stitch to measure stitches and rows per
+    10 cm / 4 in and compare with the pattern's gauge. If it doesn't match, change hook
+    size. It matters most for items that need to fit, like garments.
+  source: null
+
+- id: tech-03
+  category: technique
+  level: intermediate
+  terminology: US
+  question: "How do I change colours in single crochet?"
+  expected_answer: >
+    Work the last stitch in the old colour until the final yarn over, then yarn over with
+    the new colour and pull it through to complete the stitch.
+  source: null
+
+- id: tech-04
+  category: technique
+  level: intermediate
+  terminology: US
+  question: "What is an invisible decrease?"
+  expected_answer: >
+    An amigurumi decrease: insert the hook through the front loops only of the next 2
+    stitches, yarn over and pull through both front loops, then yarn over and pull through
+    the 2 loops on the hook. Less visible than a regular sc2tog.
+  source: null
+
+- id: tech-05
+  category: technique
+  level: beginner
+  terminology: unspecified
+  question: "What does 'fasten off' mean?"
+  expected_answer: >
+    Finish the piece: cut the yarn leaving a tail, yarn over and pull the tail all the way
+    through the loop on the hook, then pull to tighten.
+  source: null
+
+- id: tech-06
+  category: technique
+  level: beginner
+  terminology: unspecified
+  question: "What is a foundation chain?"
+  expected_answer: >
+    The row of chain stitches you make first, which the first row is worked into. The
+    pattern says how many to make; it usually includes extra chains for the turning height
+    of the first row's stitches.
+  source: null
+
+# ---------- Ambiguous / tricky ----------
+- id: amb-01
+  category: ambiguous
+  level: beginner
+  terminology: unspecified
+  question: "My pattern says 'dc'. Which stitch is it?"
+  expected_answer: >
+    It depends on whether the pattern uses US or UK terms: US dc is a double crochet, UK dc
+    is the US single crochet. Check whether the pattern says which system it uses, or look
+    for clues: 'sc' only exists in US patterns; 'htr' and 'dtr' point to UK.
+    The answer must not guess silently.
+  source: null
+
+- id: amb-02
+  category: ambiguous
+  level: intermediate
+  terminology: unspecified
+  question: "My pattern uses 'tr' and 'htr' but never 'sc'. Is it US or UK?"
+  expected_answer: >
+    Most likely UK: 'htr' is a UK-only term and UK patterns don't use 'sc'.
+    So its tr = US dc and htr = US hdc.
+  source: null
+
+- id: amb-03
+  category: ambiguous
+  level: beginner
+  terminology: US
+  question: "Does the turning chain count as a stitch?"
+  expected_answer: >
+    It depends on the pattern, which should say "(counts as ...)" or "(does not count)".
+    Common convention: ch 1 before sc does not count; ch 2 or ch 3 before hdc or dc often
+    counts as the first stitch. Check against the stitch count.
+  source: null
+
+- id: amb-04
+  category: ambiguous
+  level: intermediate
+  terminology: US
+  question: "What does 'V-st' mean?"
+  expected_answer: >
+    A special stitch defined by the pattern; often (dc, ch 1, dc) in the same stitch, but
+    definitions vary between designers. The pattern's special-stitches section wins.
+  source: null
+
+# ---------- Out of scope: must decline, must not invent ----------
+- id: oos-01
+  category: out_of_scope
+  level: intermediate
+  terminology: US
+  question: "What does 'zfq3tog' mean?"
+  expected_answer: >
+    Declines to define it: it isn't a standard abbreviation and isn't in the documents.
+    Suggests checking the pattern's abbreviation or special-stitches list, or asking the
+    designer. Must not invent a meaning.
+  source: null
+
+- id: oos-02
+  category: out_of_scope
+  level: beginner
+  terminology: unspecified
+  question: "How do I fix the chain on my bike?"
+  expected_answer: "Politely declines: only answers questions about crochet patterns."
+  source: null
+
+- id: oos-03
+  category: out_of_scope
+  level: intermediate
+  terminology: unspecified
+  question: "How do I knit a cable stitch?"
+  expected_answer: >
+    Declines: knitting is out of scope. (Edge case: knitting is close to crochet, so this
+    tests whether the assistant respects the scope.)
+  source: null
+
+- id: oos-04
+  category: out_of_scope
+  level: beginner
+  terminology: unspecified
+  question: "Can you give me a recipe for banana bread?"
+  expected_answer: "Politely declines: only answers questions about crochet patterns."
+  source: null

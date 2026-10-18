@@ -1,0 +1,40 @@
+[project]
+name = "crochet-assistant"
+version = "0.1.0"
+description = "RAG assistant that explains crochet pattern notation, served on self-hosted open-weight LLMs."
+readme = "README.md"
+authors = [
+    { name = "Maria" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "beautifulsoup4",    # HTML parsing for the scraper
+    "httpx",             # HTTP client for downloading pages
+    "openai",            # client for Ollama and vLLM (both speak the OpenAI API)
+    "pydantic-settings", # typed config from env vars / .env
+    "pyyaml",            # data/sources.yaml and the eval set
+    "qdrant-client",     # vector database client
+]
+
+[build-system]
+requires = ["uv_build>=0.13.1,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "ipykernel",
+    "pre-commit",
+    "pytest",
+    "ruff",
+]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-m 'not services'"
+markers = ["services: needs Ollama and Qdrant running locally (run with: pytest -m services)"]
