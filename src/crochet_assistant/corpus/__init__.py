@@ -1,16 +1,12 @@
 """The document corpus: hand-curated Markdown files in data/corpus/, one per source."""
 
 import re
-from pathlib import Path
-
-HEADING = re.compile(r"^#{1,6} (.+)$", re.MULTILINE)
+import unicodedata
 
 
 def slug(heading: str) -> str:
-    """'BLO — back loop only' -> 'blo-back-loop-only'."""
-    return re.sub(r"[^a-z0-9]+", "-", heading.lower()).strip("-")
-
-
-def section_anchors(path: Path) -> list[str]:
-    """'<doc id>#<heading slug>' for every heading; the doc id is the file name."""
-    return [f"{path.stem}#{slug(h)}" for h in HEADING.findall(path.read_text())]
+    """'BLO — back loop only' -> 'blo-back-loop-only'; accents fold: 'Macramé' -> 'macrame'."""
+    plain = "".join(
+        c for c in unicodedata.normalize("NFKD", heading) if not unicodedata.combining(c)
+    )
+    return re.sub(r"[^a-z0-9]+", "-", plain.lower()).strip("-")

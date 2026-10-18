@@ -17,6 +17,10 @@ Portfolio/CV project.
 - Go one roadmap step at a time. Explain what and why before running commands, and stop
   at the end of each step so I can review.
 - Ask before installing anything system-wide.
+- End of every step, before committing: update `presentation.md` with a section for the
+  step (what was done, why, the questions a senior AI engineer would ask with answers, and
+  known weaknesses). Use real numbers from the repo, not estimates. `presentation.md` is
+  git-ignored: keep it updated locally, never commit it.
 
 ## Environment
 
@@ -46,11 +50,14 @@ Portfolio/CV project.
 2. ✅ Scope + eval set: `SCOPE.md`, 62 questions in `eval/questions.yaml` (12 drafted by
    Claude; review pending)
 3. ✅ Corpus in `data/corpus/*.md` (Markdown + YAML front matter with `licence` and
-   `doc_type`, one file per source): 40 docs, ~43k words, 314 sections. 21 patterns (16 UK,
-   incl. one US+UK dual pattern), CYC lists, Wikibooks/Wikipedia (CC BY-SA), own notes, 5
-   hard negatives (knitting, tatting, macramé). Converted by hand from pages that robots.txt
-   and site terms allow; no scraper in the repo. Grow it if step 7 hit@5 saturates.
-4. Load corpus: parse front matter + heading sections
+   `doc_type`, one file per source): 73 docs, ~124k words, 589 sections, 16 publishers.
+   38 patterns (UK, US, dual US/UK, 19th-c UK and early/mid-20th-c US public-domain books),
+   CYC lists and standards, Wikibooks/Wikipedia (CC BY-SA), own notes, 5 hard negatives.
+   `terminology` may carry an era, e.g. `UK (19th century)`. Converted by hand from pages that
+   robots.txt and site terms allow; no scraper in the repo. Grow it if step 7 hit@5 saturates.
+4. ✅ Load corpus: `corpus.load.load_corpus()` → `Document` (front matter + body) with
+   `Section`s (anchor, heading path, char span, text). Spans tile the body, so any chunk
+   maps back to the anchors it overlaps. Rejects duplicate anchors and missing front matter.
 5. Chunking: 3 strategies (fixed tokens, recursive, structure-aware) + tests
 6. Embeddings + Qdrant ingestion: one collection per chunking × embedding combination
 7. Retrieval benchmark (hit@k, MRR) — cheap, no LLM; keep the best 2–3 combinations

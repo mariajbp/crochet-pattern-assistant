@@ -25,3 +25,6 @@ qdrant_storage/
 .ruff_cache/
 .ipynb_checkpoints/
 .DS_Store
+
+# Local notes: step-by-step write-up, updated each step, never committed
+presentation.md
