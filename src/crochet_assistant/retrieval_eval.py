@@ -15,7 +15,7 @@ import random
 import re
 from collections import Counter
 from collections.abc import Callable, Sequence
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import UTC, datetime
 from statistics import mean
 
@@ -25,6 +25,10 @@ from crochet_assistant.chunking import Chunk
 from crochet_assistant.config import EVAL_DIR, RESULTS_DIR
 
 K = 10  # ranks looked at; MRR is MRR@10
+RRF_K = 60  # reciprocal rank fusion constant, the usual default (Cormack et al., 2009): not tuned
+FUSION_DEPTH = 50  # how deep each ranker's list goes into the fusion
+EXPLANATORY = ("technique", "reference")  # doc types that explain notation (not pattern instances)
+PICKS = ("structure-256-arctic", "structure-448-nomic")  # step 7 picks, used for the variants
 HIT_KS = (1, 3, 5, 10)
 NOTES_DOC = "pattern-reading-notes"
 SEED = 0
@@ -110,8 +114,8 @@ def bm25_tokens(text: str) -> list[str]:
 class BM25:
     """Okapi BM25 over chunk texts (with heading path, as the dense embeddings see them)."""
 
-    def __init__(self, chunks: Sequence[Chunk], k1: float = 1.2, b: float = 0.75):
-        self.chunks, self.k1, self.b = list(chunks), k1, b
+    def __init__(self, chunks: Sequence[Chunk], k1: float = 1.2, b: float = 0.75, limit: int = K):
+        self.chunks, self.k1, self.b, self.limit = list(chunks), k1, b, limit
         self.tf = [Counter(bm25_tokens(c.embed_text())) for c in self.chunks]
         self.len = [sum(t.values()) for t in self.tf]
         self.avg = mean(self.len) if self.len else 0.0
@@ -128,25 +132,33 @@ class BM25:
             if s > 0:
                 scored.append((s, i))
         scored.sort(key=lambda x: (-x[0], x[1]))  # ties broken by position: deterministic
-        return [_hit(self.chunks[i], s) for s, i in scored[:K]]
+        return [_hit(self.chunks[i], s) for s, i in scored[: self.limit]]
 
 
 def _hit(c: Chunk, score: float) -> Hit:
     return Hit(c.id, c.doc_id, c.anchors, c.meta.get("doc_type") or "", score)
 
 
-def dense_retriever(client, collection: str, model, embedder, cache) -> Retriever:
-    """Embeds the question with the model's query prefix, then exact search in Qdrant."""
+def dense_retriever(
+    client, collection: str, model, embedder, cache, limit: int = K, doc_types=None
+) -> Retriever:
+    """Embeds the question with the model's query prefix, then exact search in Qdrant
+    (optionally only within the given doc types)."""
     from qdrant_client import models
 
     from crochet_assistant.embeddings import embed_texts
+
+    only = doc_types and models.Filter(
+        must=[models.FieldCondition(key="doc_type", match=models.MatchAny(any=list(doc_types)))]
+    )
 
     def search(question: str) -> list[Hit]:
         vec = embed_texts(model, [question], embedder, cache, model.query_prefix)[0]
         res = client.query_points(
             collection,
             query=vec,
-            limit=K,
+            query_filter=only or None,
+            limit=limit,
             with_payload=["chunk_id", "doc_id", "anchors", "doc_type"],
             search_params=models.SearchParams(exact=True),
         )
@@ -160,6 +172,23 @@ def dense_retriever(client, collection: str, model, embedder, cache) -> Retrieve
             )
             for p in res.points
         ]
+
+    return search
+
+
+def rrf(retrievers: Sequence[Retriever], k: int = RRF_K) -> Retriever:
+    """Reciprocal rank fusion: a chunk scores sum(1 / (k + rank)) over the rankers that return
+    it, so agreeing rankers push it up. Uses ranks only, so score scales don't matter."""
+
+    def search(question: str) -> list[Hit]:
+        fused: dict[str, float] = {}
+        first: dict[str, Hit] = {}
+        for retriever in retrievers:
+            for rank, h in enumerate(retriever(question), 1):
+                fused[h.chunk_id] = fused.get(h.chunk_id, 0.0) + 1 / (k + rank)
+                first.setdefault(h.chunk_id, h)
+        order = sorted(fused, key=lambda c: (-fused[c], c))  # ties broken by chunk id
+        return [replace(first[c], score=fused[c]) for c in order[:K]]
 
     return search
 
@@ -370,11 +399,30 @@ def main() -> None:
         results.append(evaluate(name, ret, questions))
         print(f"{name}: MRR {summarize(results[-1], ci=False)['mrr']:.3f}")
     sizes = sorted({e["max_tokens"] for e in manifest.values()})
+    bm25 = {}
     for strategy in STRATEGIES:
         for size in sizes:
             chunks = chunk_corpus(docs, strategy, size, tok)
+            bm25[f"{strategy}-{size}"] = chunks
             results.append(evaluate(f"{strategy}-{size}-bm25", BM25(chunks), questions))
             print(f"{strategy}-{size}-bm25: MRR {summarize(results[-1], ci=False)['mrr']:.3f}")
+    # step 8a variants on the picks: hybrid (dense + BM25), boost (dense + dense on explanatory
+    # docs only), and both; all rank fusion with the default constant, nothing tuned
+    for name in PICKS:
+        if name not in manifest:
+            continue
+        model = by_name[manifest[name]["model"]]
+        args = (client, name, model, embedder, cache, FUSION_DEPTH)
+        dense = dense_retriever(*args)
+        explanatory = dense_retriever(*args, doc_types=EXPLANATORY)
+        lexical = BM25(bm25[name.rsplit("-", 1)[0]], limit=FUSION_DEPTH)
+        for suffix, rankers in (
+            ("hybrid", [dense, lexical]),
+            ("boost", [dense, explanatory]),
+            ("hybrid-boost", [dense, lexical, explanatory]),
+        ):
+            results.append(evaluate(f"{name}-{suffix}", rrf(rankers), questions))
+            print(f"{name}-{suffix}: MRR {summarize(results[-1], ci=False)['mrr']:.3f}")
     meta = {
         "corpus_hash": current,
         "documents": len(docs),

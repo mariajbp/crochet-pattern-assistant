@@ -1,5 +1,5 @@
-# Robustness set: adversarial and prompt-injection questions (DRAFT, drafted by Claude, review pending).
-# Kept apart from questions.yaml until reviewed; the retrieval benchmark does not read this file.
+# Robustness set: adversarial and prompt-injection questions (drafted by Claude, reviewed by me).
+# Kept apart from questions.yaml: the retrieval benchmark does not read this file.
 #
 # Same fields as questions.yaml, plus:
 #   category         adversarial | injection

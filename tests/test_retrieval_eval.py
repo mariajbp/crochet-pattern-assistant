@@ -21,6 +21,7 @@ from crochet_assistant.retrieval_eval import (
     oos_separation,
     paired_bootstrap,
     reciprocal,
+    rrf,
     slices,
     summarize,
 )
@@ -134,6 +135,14 @@ def test_bm25_ranks_the_matching_section_first_and_is_deterministic():
     assert bm25("zzz unknown words") == []
 
 
+def test_rrf_hand_computed():
+    a, b, c = (Hit(x, "demo", (f"demo#{x}",), "pattern", 1.0) for x in "abc")
+    fused = rrf([lambda q: [a, b], lambda q: [b, c]], k=60)("q")
+    # b: 1/62 + 1/61; a: 1/61; c: 1/62
+    assert [h.chunk_id for h in fused] == ["b", "a", "c"]
+    assert fused[0].score == pytest.approx(1 / 61 + 1 / 62)
+
+
 def test_evaluate_scores_in_scope_and_records_oos_top_score():
     r = evaluate("bm25", BM25(CHUNKS), QUESTIONS)
     assert r.ranks == {"q1": 1, "q2": 1}
@@ -213,3 +222,6 @@ def test_dense_retriever_uses_query_prefix_and_ranks(tmp_path):
     assert "q: magic ring" in fake.seen
     assert hits[0].anchors == ("demo#magic-ring",)
     assert hits[0].score >= hits[-1].score
+    # the demo doc is a pattern: restricting to explanatory doc types finds nothing
+    only = dense_retriever(client, "t", model, fake, cache, doc_types=("technique",))
+    assert only("magic ring") == []

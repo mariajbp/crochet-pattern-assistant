@@ -87,7 +87,7 @@ Portfolio/CV project.
      top-score AUC ~0.55 (chance), so refusal can't be a score threshold. Step 8 to try:
      query rewriting, doc_type boost, hybrid BM25 + dense, reranker.
    - Robustness set drafted in `eval/robustness.yaml` (15 adversarial/injection, 5 held out),
-     review pending; not used by step 7.
+     reviewed; not used by step 7.
 8. RAG pipeline: retrieve → prompt → generate, with sources
 9. Observability: Langfuse tracing
 10. Generation benchmark: Langfuse dataset runs, LLM-as-judge (correctness, faithfulness),
