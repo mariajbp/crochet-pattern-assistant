@@ -139,6 +139,30 @@ def test_summarize_scales_scores_to_one():
     assert s["n"] == 2 and s["judge_errors"] == 0
 
 
+def test_summarize_handles_a_group_with_no_in_scope_rows():
+    r = {**row("m", "a", 2, True), "category": "out_of_scope", "cited": []}
+    assert summarize([r])["cited"] == 0.0
+
+
+def test_load_runs_ignores_unjudged_rows(tmp_path):
+    from crochet_assistant.benchmark import load_runs
+
+    judged, unjudged = row("m", "a", 2, True), {**row("m", "b", 2, True)}
+    del unjudged["judge"]
+    import json
+
+    (tmp_path / "m.jsonl").write_text(json.dumps(judged) + "\n" + json.dumps(unjudged) + "\n")
+    assert [r["id"] for r in load_runs(tmp_path)["m"]] == ["a"]
+
+
+def test_preflight_stops_when_ollama_is_down(monkeypatch):
+    from crochet_assistant.config import settings
+
+    monkeypatch.setattr(settings, "ollama_base_url", "http://127.0.0.1:9/v1")  # nothing listens
+    with pytest.raises(SystemExit, match="Ollama isn't running"):
+        benchmark.preflight(["m"], "j")
+
+
 def test_report_splits_held_out_and_compares_models(tmp_path, monkeypatch):
     monkeypatch.setattr(benchmark, "RESULTS_DIR", tmp_path)
     runs = {

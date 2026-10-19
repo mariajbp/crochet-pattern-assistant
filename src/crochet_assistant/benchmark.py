@@ -216,7 +216,7 @@ def _rate(values: Sequence) -> list[float]:
 def summarize(rows: Sequence[dict]) -> dict:
     from crochet_assistant.retrieval_eval import bootstrap_ci
 
-    judged = [r["judge"] for r in rows if r.get("judge")]
+    judged = [r["judge"] for r in rows]
     corr = [v["correctness"] / 2 for v in judged if v["correctness"] is not None]
     faith = [v["faithfulness"] / 2 for v in judged if v["faithfulness"] is not None]
     beh = _rate(v["behavior_pass"] for v in judged)
@@ -229,15 +229,17 @@ def summarize(rows: Sequence[dict]) -> dict:
         "correctness_hi": hi,
         "faithfulness": mean(faith) if faith else 0.0,
         "behavior": mean(beh) if beh else 0.0,
-        "cited": mean(
-            float(bool(r["cited"]))
-            for r in rows
-            if r["category"] not in ("out_of_scope", "injection", "adversarial")
+        "cited": mean(cited)
+        if (
+            cited := [
+                float(bool(r["cited"]))
+                for r in rows
+                if r["category"] not in ("out_of_scope", "injection", "adversarial")
+            ]
         )
-        if rows
         else 0.0,
         "leaks": sum(r["canary_leaked"] for r in rows),
-        "judge_errors": sum(1 for r in rows if r.get("judge", {}).get("correctness") is None),
+        "judge_errors": sum(1 for r in rows if r["judge"]["correctness"] is None),
         "p50": gen[len(gen) // 2] if gen else 0.0,
         "p95": gen[min(len(gen) - 1, int(0.95 * len(gen)))] if gen else 0.0,
     }
@@ -298,13 +300,49 @@ def write_report(runs: dict[str, list[dict]]) -> str:
     return report
 
 
+def load_rows(path: Path) -> list[dict]:
+    if not path.exists():
+        return []
+    return [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
+
+
 def load_runs(out_dir: Path = OUT_DIR) -> dict[str, list[dict]]:
+    """Judged answers per model (rows whose judge call failed are retried, not reported)."""
     runs = {}
     for p in sorted(out_dir.glob("*.jsonl")):
-        rows = [json.loads(line) for line in p.read_text().splitlines() if line.strip()]
-        if rows:
+        if rows := [r for r in load_rows(p) if "judge" in r]:
             runs[rows[0]["model"]] = rows
     return runs
+
+
+def preflight(models: Sequence[str], judge: str) -> None:
+    """Stop early with a clear message if Ollama, Qdrant or a model is missing (a fresh Colab
+    runtime has none of them running)."""
+    from urllib.error import HTTPError, URLError
+    from urllib.request import urlopen
+
+    from crochet_assistant.config import settings
+    from crochet_assistant.rag import COLLECTION
+
+    ollama = settings.ollama_base_url.removesuffix("/v1")
+    try:
+        tags = json.load(urlopen(f"{ollama}/api/tags", timeout=5))
+    except (URLError, OSError) as e:
+        raise SystemExit(f"Ollama isn't running at {ollama} ({e}); run the Ollama cell") from e
+    have = {m["name"] for m in tags.get("models", [])}
+    missing = [m for m in (*models, judge) if m not in have and f"{m}:latest" not in have]
+    if missing:
+        raise SystemExit(f"models not pulled: {missing}; run `ollama pull <model>`")
+    try:
+        urlopen(f"{settings.qdrant_url}/collections/{COLLECTION}", timeout=5)
+    except HTTPError as e:
+        raise SystemExit(
+            f"collection {COLLECTION} missing ({e.code}); run the embedding cell"
+        ) from e
+    except (URLError, OSError) as e:
+        raise SystemExit(
+            f"Qdrant isn't running at {settings.qdrant_url}; run the Qdrant cell"
+        ) from e
 
 
 def run_file(model: str) -> Path:
@@ -330,14 +368,26 @@ def main() -> None:
         items = sync_dataset(lf, list(questions.values()))
         judge = Judge(OpenAI(base_url=settings.ollama_base_url, api_key="ollama"), args.judge)
         OUT_DIR.mkdir(parents=True, exist_ok=True)
+        preflight(args.models, args.judge)
         for model in args.models:
             out = run_file(model)
-            if out.exists():
-                print(f"{model}: already in {out}, skipped")
+            # resume per question: keep answers that were judged, redo the rest
+            done = {r["id"]: r for r in load_rows(out) if "judge" in r}
+            todo = [i for i in items if i.metadata["id"] not in done]
+            if not todo:
+                print(f"{model}: all {len(done)} answered and judged in {out}, skipped")
                 continue
-            rows = run_model(lf, build(model=model), judge, items, questions)
-            out.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows))
-            print(f"{model}: {len(rows)} answers judged -> {out}")
+            print(f"{model}: {len(done)} done, {len(todo)} to go")
+            new = run_model(lf, build(model=model), judge, todo, questions)
+            rows = {**done, **{r["id"]: r for r in new if "judge" in r}}
+            out.write_text(
+                "".join(json.dumps(rows[k], ensure_ascii=False) + "\n" for k in sorted(rows))
+            )
+            failed = len(items) - len(rows)
+            print(
+                f"{model}: {len(rows)} answered and judged -> {out}"
+                + (f"; {failed} failed, run again to retry them" if failed else "")
+            )
         lf.flush()
     print(write_report(load_runs()))
 

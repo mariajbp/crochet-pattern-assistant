@@ -109,4 +109,9 @@ Portfolio/CV project.
    the legacy `/api/public/traces`; read back with `/api/public/v2/observations`.
 10. Generation benchmark: Langfuse dataset runs, LLM-as-judge (correctness, faithfulness),
     latency; vLLM on a GPU machine
-11. FastAPI `POST /ask`, Docker Compose for the full stack, README with results table
+11. FastAPI `POST /ask`, Docker Compose for the full stack, README with results table.
+    Later use: a chat in my own web app (just me now, clients in the future), as a separate
+    service called with an API key. Plan for: follow-up questions (rewrite to standalone),
+    auth + rate limit from day one, a `public` corpus flag (clients only get redistributable
+    docs; re-benchmark that corpus), masking in Langfuse for client traffic, the step 10
+    benchmark as a release gate. Hosting TBD (API model vs serverless GPU). Web app stack TBD.
