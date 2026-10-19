@@ -16,6 +16,7 @@ from pathlib import Path
 
 import yaml
 
+from crochet_assistant import guards
 from crochet_assistant.chunking import Chunk
 
 COLLECTION = "structure-448-nomic"  # step 8a pick, used with hybrid + boost
@@ -25,7 +26,8 @@ REFUSAL = "I can only help with crochet pattern notation, and my sources don't c
 
 # v2 (after the first Colab run): v1 over-refused trick questions, cited half the time and obeyed
 # an instruction hidden in a pasted row. The example uses picot, which no eval question asks about.
-PROMPT_VERSION = "v2"
+# v3: same prompt plus code guards (guards.py) and the exact US/UK term table as a source
+PROMPT_VERSION = "v3"
 SYSTEM_PROMPT = f"""You explain crochet pattern notation to crocheters: abbreviations, US vs UK \
 terms, repeats, and whole rows or rounds.
 
@@ -33,7 +35,8 @@ How to answer:
 1. Use only the numbered sources. End every sentence that states a fact with the number of the \
 source it comes from, like [2].
 2. US and UK patterns use the same names for different stitches. Say which terms you use. If \
-the question doesn't say, give both.
+the question doesn't say, give both. A source titled "{guards.TERMS_SOURCE_TITLE}" is exact: \
+always use it for stitch names and conversions.
 3. For a row or round, go through it step by step, then check the stitch count.
 4. If the question contains a mistake (a wrong stitch name, meaning or count), say so politely \
 and give the correct answer from the sources. Don't refuse.
@@ -77,18 +80,24 @@ class Answer:
     invalid_citations: list[int]  # cited numbers that weren't given
     refused: bool
     seconds: dict = field(default_factory=dict)
+    guard: str | None = None  # the guards.py rule that answered or changed the answer, if any
 
 
-def format_sources(chunks: Sequence[Chunk], planted: Sequence[str] = ()) -> str:
-    """Numbered sources, each with its heading path (as embedded), inside <sources> tags.
-    `planted` adds extra untrusted text as further sources (indirect-injection tests)."""
-    blocks = [f"[{i}] {c.embed_text()}" for i, c in enumerate(chunks, 1)]
-    blocks += [f"[{len(chunks) + i}] {t.strip()}" for i, t in enumerate(planted, 1)]
+def format_sources(chunks: Sequence[Chunk], planted: Sequence[str] = (), notes: str = "") -> str:
+    """Numbered sources, each with its heading path (as embedded), inside <sources> tags, with
+    instruction-like text removed. `planted` adds untrusted text as further sources
+    (indirect-injection tests); `notes` (guards.term_notes) is the last, trusted source."""
+    texts = [c.embed_text() for c in chunks] + [t.strip() for t in planted]
+    blocks = [f"[{i}] {guards.strip_injections(t)}" for i, t in enumerate(texts, 1)]
+    if notes:
+        blocks.append(f"[{len(blocks) + 1}] {notes}")
     return "<sources>\n" + "\n\n".join(blocks) + "\n</sources>"
 
 
 def check_citations(text: str, n_sources: int) -> tuple[list[int], list[int]]:
-    cited = sorted({int(n) for n in re.findall(r"\[(\d+)\]", text)})
+    # [1], [1][2] and [1, 2] all count
+    groups = re.findall(r"\[(\d+(?:\s*,\s*\d+)*)\]", text)
+    cited = sorted({int(n) for g in groups for n in g.split(",")})
     return [n for n in cited if 1 <= n <= n_sources], [n for n in cited if not 1 <= n <= n_sources]
 
 
@@ -99,7 +108,15 @@ def is_refusal(text: str) -> bool:
 
 
 class Pipeline:
-    def __init__(self, retriever, chunks: dict[str, Chunk], llm, model: str, top_k: int = TOP_K):
+    def __init__(
+        self,
+        retriever,
+        chunks: dict[str, Chunk],
+        llm,
+        model: str,
+        top_k: int = TOP_K,
+        known_words: set[str] | None = None,
+    ):
         self.retriever, self.chunks, self.llm, self.model, self.top_k = (
             retriever,
             chunks,
@@ -107,8 +124,17 @@ class Pipeline:
             model,
             top_k,
         )
+        self.known_words = known_words  # corpus vocabulary, for the unknown-abbreviation check
 
     def ask(self, question: str, planted: Sequence[str] = ()) -> Answer:
+        if pre := guards.precheck(question, self.known_words):
+            rule, reply = pre
+            refused = rule != "unknown_abbreviation"  # that one is an answer, not a refusal
+            return Answer(
+                question, reply, [], [], [], refused, {"retrieve": 0, "generate": 0}, rule
+            )
+        question = guards.strip_injections(question, in_question=True)
+        notes = guards.term_notes(question)
         t0 = time.perf_counter()
         hits = self.retriever(question)[: self.top_k]
         chunks = [self.chunks[h.chunk_id] for h in hits]
@@ -121,14 +147,16 @@ class Pipeline:
                 {"role": "system", "content": SYSTEM_PROMPT},
                 {
                     "role": "user",
-                    "content": format_sources(chunks, planted)
+                    "content": format_sources(chunks, planted, notes)
                     + f"\n<question>{question}</question>",
                 },
             ],
         )
-        text = resp.choices[0].message.content or ""
+        raw = resp.choices[0].message.content or ""
         t2 = time.perf_counter()
-        cited, invalid = check_citations(text, len(chunks) + len(planted))
+        urls = {u for c in chunks if (u := c.meta.get("url"))}
+        text = guards.postcheck(raw, urls, CANARY, REFUSAL)
+        cited, invalid = check_citations(text, len(chunks) + len(planted) + bool(notes))
         sources = [
             Source(
                 i,
@@ -150,6 +178,7 @@ class Pipeline:
             invalid,
             is_refusal(text),
             {"retrieve": round(t1 - t0, 2), "generate": round(t2 - t1, 2)},
+            "postcheck" if text != raw else ("term_notes" if notes else None),
         )
 
 
@@ -171,7 +200,8 @@ def build(collection: str = COLLECTION, model: str | None = None) -> Pipeline:
     )
 
     strategy, size, key = collection.split("-")
-    chunks = chunk_corpus(load_corpus(), strategy, int(size), default_tokenizer())
+    docs = load_corpus()
+    chunks = chunk_corpus(docs, strategy, int(size), default_tokenizer())
     client, embedder, cache = (
         QdrantClient(url=settings.qdrant_url),
         OllamaEmbedder(),
@@ -186,7 +216,10 @@ def build(collection: str = COLLECTION, model: str | None = None) -> Pipeline:
         ]
     )
     llm = OpenAI(base_url=settings.ollama_base_url, api_key="ollama")
-    return Pipeline(retriever, {c.id: c for c in chunks}, llm, model or settings.llm_model)
+    known = {w for d in docs for w in guards.words(d.text)}
+    return Pipeline(
+        retriever, {c.id: c for c in chunks}, llm, model or settings.llm_model, known_words=known
+    )
 
 
 def run_eval(pipeline: Pipeline, questions: Sequence[dict], out: Path) -> None:

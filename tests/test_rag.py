@@ -56,6 +56,7 @@ class FakeLLM:
 
 def test_citations_split_valid_and_invalid():
     assert check_citations("Yes [1], see [3] and [1][7].", 3) == ([1, 3], [7])
+    assert check_citations("Turn [1, 2, 4] and [2,3].", 3) == ([1, 2, 3], [4])
     assert check_citations("no citations", 3) == ([], [])
 
 
