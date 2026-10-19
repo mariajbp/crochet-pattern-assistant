@@ -63,8 +63,19 @@ Portfolio/CV project.
    tables split by row with the header repeated). Sizes 256 and 448 tokens (BERT WordPiece via
    `tokenizers`), so text + heading path (≤64) fits 512-token embedders. Chunks keep exact
    spans and covered anchors (≥50% of section or ≥25% of chunk); `embed_text(with_path)`.
-6. Embeddings + Qdrant ingestion: one collection per chunking × embedding combination
-7. Retrieval benchmark (hit@k, MRR) — cheap, no LLM; keep the best 2–3 combinations
+6. ✅ Embeddings + Qdrant ingestion (`embeddings.py`, `ingest.py`): 3 models (nomic,
+   mxbai-embed-large, snowflake-arctic-embed:m). Grid pruned (CPU cost: ~217 tokens/s for
+   nomic, mxbai ~2.5× slower): nomic + arctic on all 6 chunk sets; mxbai only on the best
+   1–2 chunk sets from step 7 (say so in the results). Collections named
+   `<strategy>-<size>-<model>[-nopath]`, cosine, recreated on each ingest. Vectors cached in
+   `data/processed/embeddings.sqlite` keyed by sha256(model + text); `manifest.json` records
+   settings + corpus hash. Model prefixes per model card. Qdrant pinned to v1.19.2. Query
+   with exact search in step 7 (small collections; removes ANN error from the benchmark).
+7. Retrieval benchmark (hit@k, MRR) — cheap, no LLM; keep the best 2–3 combinations.
+   Decided: BM25 baseline over the same 6 chunk sets; bootstrap CIs + paired tests (paired
+   bootstrap on MRR, McNemar on hit@5); slices by category, terminology, #sources, notes-only
+   questions, hard negatives in top 5; out-of-scope top-score threshold; path ablation on the
+   top configs. Query = question only, with each model's query prefix, exact search.
 8. RAG pipeline: retrieve → prompt → generate, with sources
 9. Observability: Langfuse tracing
 10. Generation benchmark: Langfuse dataset runs, LLM-as-judge (correctness, faithfulness),

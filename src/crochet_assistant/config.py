@@ -10,6 +10,7 @@ CORPUS_DIR = DATA_DIR / "corpus"
 RAW_DIR = DATA_DIR / "raw"
 PROCESSED_DIR = DATA_DIR / "processed"
 EVAL_DIR = PROJECT_ROOT / "eval"
+RESULTS_DIR = PROJECT_ROOT / "results"  # benchmark tables: numbers only, committed
 
 
 class Settings(BaseSettings):
