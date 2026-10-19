@@ -8,6 +8,7 @@ authors = [
 ]
 requires-python = ">=3.12"
 dependencies = [
+    "langfuse==4.16.0", # tracing (step 9); 5.x was days old when added
     "openai",            # client for Ollama and vLLM (both speak the OpenAI API)
     "pydantic-settings", # typed config from env vars / .env
     "pyyaml",            # eval set and corpus front matter

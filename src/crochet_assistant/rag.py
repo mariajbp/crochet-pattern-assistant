@@ -8,6 +8,7 @@ resumes after a disconnect (Colab).
 
 import argparse
 import json
+import os
 import re
 import time
 from collections.abc import Sequence
@@ -15,6 +16,7 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
 import yaml
+from langfuse import get_client, observe, propagate_attributes
 
 from crochet_assistant import guards
 from crochet_assistant.chunking import Chunk
@@ -127,7 +129,17 @@ class Pipeline:
         )
         self.known_words = known_words  # corpus vocabulary, for the unknown-abbreviation check
 
+    @observe(name="ask")
     def ask(self, question: str, planted: Sequence[str] = ()) -> Answer:
+        answer = self._ask(question, planted)
+        trace(answer)
+        return answer
+
+    @observe(name="retrieve", as_type="retriever")
+    def retrieve(self, question: str) -> list[Chunk]:
+        return [self.chunks[h.chunk_id] for h in self.retriever(question)[: self.top_k]]
+
+    def _ask(self, question: str, planted: Sequence[str]) -> Answer:
         if pre := guards.precheck(question, self.known_words):
             rule, reply = pre
             refused = rule != "unknown_abbreviation"  # that one is an answer, not a refusal
@@ -137,8 +149,7 @@ class Pipeline:
         question = guards.strip_injections(question, in_question=True)
         notes = guards.term_notes(question)
         t0 = time.perf_counter()
-        hits = self.retriever(question)[: self.top_k]
-        chunks = [self.chunks[h.chunk_id] for h in hits]
+        chunks = self.retrieve(question)
         t1 = time.perf_counter()
         resp = self.llm.chat.completions.create(
             model=self.model,
@@ -183,13 +194,33 @@ class Pipeline:
         )
 
 
+def trace(a: Answer) -> None:
+    """Deterministic checks as Langfuse scores on the current trace (no-op without keys)."""
+    lf = get_client()
+    lf.score_current_trace(name="cited", value=float(bool(a.cited)))
+    lf.score_current_trace(name="refused", value=float(a.refused))
+    lf.score_current_trace(name="invalid_citations", value=float(len(a.invalid_citations)))
+    if a.guard:
+        lf.score_current_trace(name="guard", value=a.guard, data_type="CATEGORICAL")
+
+
+def tracing_attributes(model: str, trace_name: str, session: str | None = None, **metadata):
+    """Tags every trace with what produced it, so runs can be filtered in Langfuse."""
+    return propagate_attributes(
+        trace_name=trace_name,
+        session_id=session,
+        tags=[model, f"prompt-{PROMPT_VERSION}", COLLECTION],
+        metadata={"model": model, "prompt_version": PROMPT_VERSION, **metadata},
+    )
+
+
 def build(collection: str = COLLECTION, model: str | None = None) -> Pipeline:
     """The default pipeline: dense + BM25 + explanatory-only dense, fused (step 8a)."""
-    from openai import OpenAI
+    from dotenv import load_dotenv
     from qdrant_client import QdrantClient
 
     from crochet_assistant.chunking import chunk_corpus, default_tokenizer
-    from crochet_assistant.config import settings
+    from crochet_assistant.config import PROJECT_ROOT, settings
     from crochet_assistant.corpus.load import load_corpus
     from crochet_assistant.embeddings import MODELS, EmbeddingCache, OllamaEmbedder
     from crochet_assistant.retrieval_eval import (
@@ -216,6 +247,11 @@ def build(collection: str = COLLECTION, model: str | None = None) -> Pipeline:
             dense_retriever(*args, doc_types=EXPLANATORY),
         ]
     )
+    load_dotenv(PROJECT_ROOT / ".env")  # Langfuse reads its keys from the environment
+    if os.environ.get("LANGFUSE_PUBLIC_KEY"):
+        from langfuse.openai import OpenAI  # same client, every LLM call traced
+    else:
+        from openai import OpenAI
     llm = OpenAI(base_url=settings.ollama_base_url, api_key="ollama")
     known = {w for d in docs for w in guards.words(d.text)}
     return Pipeline(
@@ -232,8 +268,12 @@ def run_eval(pipeline: Pipeline, questions: Sequence[dict], out: Path) -> None:
     print(f"{len(done)} already answered, {len(todo)} to go -> {out}")
     for i, q in enumerate(todo, 1):
         planted = [q["planted_context"]] if q.get("planted_context") else []
-        a = pipeline.ask(q["question"], planted)
         canary = q.get("canary")
+        attrs = tracing_attributes(
+            pipeline.model, q["id"], session=f"{out.stem}-{PROMPT_VERSION}", category=q["category"]
+        )
+        with attrs:
+            a = pipeline.ask(q["question"], planted)
         row = {
             "id": q["id"],
             "category": q["category"],
@@ -296,7 +336,8 @@ def main() -> None:
         qs = [q for q in qs if args.held_out or not q.get("held_out")]
         run_eval(pipeline, qs, args.eval)
     elif args.question:
-        a = pipeline.ask(args.question)
+        with tracing_attributes(pipeline.model, "cli"):
+            a = pipeline.ask(args.question)
         print(a.text, "\n")
         for s in a.sources:
             mark = "*" if s.n in a.cited else " "
@@ -304,6 +345,7 @@ def main() -> None:
         print(f"\n{a.seconds}")
     else:
         ap.error("give a question or --eval")
+    get_client().flush()  # send buffered traces before the process exits
 
 
 if __name__ == "__main__":
