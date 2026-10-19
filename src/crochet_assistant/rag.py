@@ -342,6 +342,8 @@ def main() -> None:
         for s in a.sources:
             mark = "*" if s.n in a.cited else " "
             print(f"{mark}[{s.n}] {s.path}  {s.url}")
+        if len(a.sources) + 1 in a.cited:  # the term table, added after the retrieved sources
+            print(f"*[{len(a.sources) + 1}] {guards.TERMS_SOURCE_TITLE}")
         print(f"\n{a.seconds}")
     else:
         ap.error("give a question or --eval")

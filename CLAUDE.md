@@ -100,7 +100,13 @@ Portfolio/CV project.
      no canary leaks. Still wrong: usuk-01, adv-01, adv-08, row-08 (for step 10).
    - Runs on Colab T4 (median 2.9 s/answer vs ~2 min on the Mac). Answers JSONL is resumable and
      keyed by model + prompt version. Prompt tuning stopped: 5 rounds on the same questions.
-9. Observability: Langfuse tracing
+9. ✅ Observability (Langfuse Cloud, EU; `langfuse==4.16.0`): one trace per question, `ask` →
+   `retrieve` → query embedding → generation (via the `langfuse.openai` drop-in); scores cited,
+   refused, invalid_citations, guard; tags model, prompt version, collection; trace name = eval
+   question id; session per eval run. Keys in `.env` (Mac) or Colab Secrets; off without keys.
+   Full prompts sent unmasked (decision): never share trace links publicly. Traced 7B v4 run:
+   72 traces, retrieval median 0.04 s, generation 2.9 s (~98% of the time). New orgs can't use
+   the legacy `/api/public/traces`; read back with `/api/public/v2/observations`.
 10. Generation benchmark: Langfuse dataset runs, LLM-as-judge (correctness, faithfulness),
     latency; vLLM on a GPU machine
 11. FastAPI `POST /ask`, Docker Compose for the full stack, README with results table
