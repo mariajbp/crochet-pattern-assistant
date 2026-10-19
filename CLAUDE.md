@@ -75,11 +75,19 @@ Portfolio/CV project.
    `data/processed/embeddings.sqlite` keyed by sha256(model + text); `manifest.json` records
    settings + corpus hash. Model prefixes per model card. Qdrant pinned to v1.19.2. Query
    with exact search in step 7 (small collections; removes ANN error from the benchmark).
-7. Retrieval benchmark (hit@k, MRR) — cheap, no LLM; keep the best 2–3 combinations.
-   Decided: BM25 baseline over the same 6 chunk sets; bootstrap CIs + paired tests (paired
-   bootstrap on MRR, McNemar on hit@5); slices by category, terminology, #sources, notes-only
-   questions, hard negatives in top 5; out-of-scope top-score threshold; path ablation on the
-   top configs. Query = question only, with each model's query prefix, exact search.
+7. ✅ Retrieval benchmark (`retrieval_eval.py`, `results/retrieval.md` + `.csv`): hit@k, MRR@10
+   on 54 in-scope questions; BM25 baseline; bootstrap CIs, paired bootstrap (MRR) + McNemar
+   (hit@5) vs the best, Bonferroni/Holm-corrected; slices; out-of-scope AUC; path ablation.
+   Query = question only + model query prefix, exact search. Results:
+   - Picks: **structure-256-arctic** (default, MRR 0.690, hit@5 83%) and **structure-448-nomic**
+     (second, 0.685 / 85%). Top ~10 configs are statistically tied; picked on consistency + cost.
+   - Heading path is the biggest effect: without it MRR drops ~0.23 (hit@5 83% → 56%), p<0.001.
+   - mxbai (structure only) never better, 3× slower: dropped. BM25 best 0.563.
+   - Weak: `row` questions (MRR ~0.3, pattern instances outrank explanations); out-of-scope
+     top-score AUC ~0.55 (chance), so refusal can't be a score threshold. Step 8 to try:
+     query rewriting, doc_type boost, hybrid BM25 + dense, reranker.
+   - Robustness set drafted in `eval/robustness.yaml` (15 adversarial/injection, 5 held out),
+     review pending; not used by step 7.
 8. RAG pipeline: retrieve → prompt → generate, with sources
 9. Observability: Langfuse tracing
 10. Generation benchmark: Langfuse dataset runs, LLM-as-judge (correctness, faithfulness),

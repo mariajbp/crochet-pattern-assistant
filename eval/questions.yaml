@@ -309,12 +309,16 @@
   category: row
   level: beginner
   terminology: US
-  question: "Explain 'Rnd 3: *sc in next st, inc in next st* around (18)'"
+  question: >
+    I'm on 'Rnd 3: *sc in next st, inc in next st* around (18)' but I keep ending up with
+    19 or 20 stitches. What am I doing wrong?
   expected_answer: >
-    Work 1 single crochet in the next stitch, then 2 single crochet in the stitch after
-    (the increase). Repeat that pair around the whole round. From 12 stitches you work the
-    pair 6 times, adding 6 stitches, so you end with 18.
-  source: [pattern-reading-notes#flat-circle-in-single-crochet]
+    Round 2 ends with 12 stitches, and each sc + inc pair uses 2 of them, so the pair is
+    worked exactly 6 times, adding 6 stitches for 18. Extra stitches usually mean an extra
+    increase (losing your place in the repeat) or working into the joining slip stitch or
+    chain as if it were a stitch. Check that round 2 really has 12, count the pairs, and mark
+    the first stitch of the round.
+  source: [pattern-reading-notes#flat-circle-in-single-crochet, pattern-reading-notes#joined-rounds]
 
 - id: row-05
   category: row
