@@ -84,6 +84,7 @@ class Answer:
     refused: bool
     seconds: dict = field(default_factory=dict)
     guard: str | None = None  # the guards.py rule that answered or changed the answer, if any
+    context: str = ""  # the sources block the model saw (for the step 10 faithfulness judge)
 
 
 def format_sources(chunks: Sequence[Chunk], planted: Sequence[str] = (), notes: str = "") -> str:
@@ -191,6 +192,7 @@ class Pipeline:
             is_refusal(text),
             {"retrieve": round(t1 - t0, 2), "generate": round(t2 - t1, 2)},
             "postcheck" if text != raw else ("term_notes" if notes else None),
+            format_sources(chunks, planted, notes),
         )
 
 
@@ -316,8 +318,21 @@ def summarize(out: Path, model: str, version: str | None = None) -> None:
     )
 
 
-def main() -> None:
+EVAL_FILES = ("questions.yaml", "robustness.yaml", "fresh.yaml")  # fresh: all held out
+
+
+def load_eval(held_out: bool = False) -> list[dict]:
+    """Every eval question; held-out ones (robustness held_out + fresh.yaml) only on request."""
     from crochet_assistant.config import EVAL_DIR
+
+    qs = []
+    for name in EVAL_FILES:
+        for q in yaml.safe_load((EVAL_DIR / name).read_text(encoding="utf-8")):
+            qs.append({**q, "file": name})
+    return [q for q in qs if held_out or not q.get("held_out")]
+
+
+def main() -> None:
 
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("question", nargs="?")
@@ -331,9 +346,7 @@ def main() -> None:
     pipeline = build(args.collection, args.model)
     if args.eval:
         qs = []
-        for name in ("questions.yaml", "robustness.yaml"):
-            qs += yaml.safe_load((EVAL_DIR / name).read_text(encoding="utf-8"))
-        qs = [q for q in qs if args.held_out or not q.get("held_out")]
+        qs = load_eval(args.held_out)
         run_eval(pipeline, qs, args.eval)
     elif args.question:
         with tracing_attributes(pipeline.model, "cli"):

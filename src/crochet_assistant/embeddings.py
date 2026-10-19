@@ -65,7 +65,8 @@ class EmbeddingCache:
 
     def __init__(self, path: Path = PROCESSED_DIR / "embeddings.sqlite"):
         path.parent.mkdir(parents=True, exist_ok=True)
-        self._db = sqlite3.connect(path)
+        # used sequentially, but the Langfuse experiment runner may call it from another thread
+        self._db = sqlite3.connect(path, check_same_thread=False)
         self._db.execute("CREATE TABLE IF NOT EXISTS vec (key TEXT PRIMARY KEY, v BLOB)")
 
     @staticmethod
