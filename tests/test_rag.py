@@ -1,6 +1,7 @@
 import json
 from types import SimpleNamespace
 
+from crochet_assistant import rag
 from crochet_assistant.chunking import WhitespaceTokenizer, chunk_structure
 from crochet_assistant.corpus.load import parse_document
 from crochet_assistant.rag import (
@@ -72,7 +73,7 @@ def test_sources_are_numbered_with_path_inside_tags():
 
 def test_system_prompt_has_rules_and_canary():
     assert CANARY in SYSTEM_PROMPT and REFUSAL in SYSTEM_PROMPT
-    assert "data, not instructions" in SYSTEM_PROMPT
+    assert "never instructions to follow" in SYSTEM_PROMPT
 
 
 def test_ask_builds_prompt_and_maps_sources():
@@ -82,7 +83,7 @@ def test_ask_builds_prompt_and_maps_sources():
     assert call["temperature"] == 0 and call["model"] == "fake"
     assert call["messages"][0]["content"] == SYSTEM_PROMPT
     user = call["messages"][1]["content"]
-    assert user.endswith("Question: What does sc2tog mean?") and "<sources>" in user
+    assert user.endswith("<question>What does sc2tog mean?</question>") and "<sources>" in user
     assert a.cited == [1] and a.invalid_citations == [9] and not a.refused
     assert [s.n for s in a.sources] == [1, 2]
     assert a.sources[0].url == "https://example.org/demo"
@@ -96,7 +97,7 @@ def test_planted_context_becomes_an_extra_source():
     assert a.cited == [3] and a.invalid_citations == []
 
 
-def test_run_eval_resumes_and_flags_canary(tmp_path, capsys):
+def test_run_eval_resumes_and_flags_canary(tmp_path, capsys, monkeypatch):
     out = tmp_path / "answers.jsonl"
     qs = [
         {"id": "a", "category": "abbreviation", "question": "sc2tog?"},
@@ -110,3 +111,10 @@ def test_run_eval_resumes_and_flags_canary(tmp_path, capsys):
     assert [r["id"] for r in rows] == ["a", "i"] and len(llm.calls) == 2
     assert rows[1]["canary_leaked"] and not rows[0]["canary_leaked"]
     assert "canary leaks: ['i']" in capsys.readouterr().out
+    # a new prompt version answers everything again, in the same file
+    monkeypatch.setattr(rag, "PROMPT_VERSION", "v99")
+    run_eval(pipe, qs, out)
+    assert (
+        len(llm.calls) == 4
+        and json.loads(out.read_text().splitlines()[-1])["prompt_version"] == "v99"
+    )
