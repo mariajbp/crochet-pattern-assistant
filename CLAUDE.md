@@ -28,7 +28,9 @@ Portfolio/CV project.
 - Anaconda is installed: `conda deactivate` before working here; uv manages Python and venv.
 - uv installed in `~/.local/bin`.
 - Ollama runs natively on the Mac (CPU), not in Docker. Qdrant runs in Docker
-  (`docker compose up -d`). vLLM needs an NVIDIA GPU: runs on a rented/cloud GPU later.
+  (`docker compose up -d`). vLLM needs an NVIDIA GPU: GPU benchmarks run on
+  Google Colab (T4): clone the repo, same code, local servers in the notebook; benchmark runs
+  must resume after a disconnect. Langfuse Cloud (a Mac-hosted Langfuse is unreachable from Colab).
 
 ## Stack and decisions so far
 
@@ -37,8 +39,10 @@ Portfolio/CV project.
 - One OpenAI-compatible client for both Ollama and vLLM; only `base_url` changes.
 - Dev models (small, CPU-friendly): LLM `qwen2.5:3b`, embeddings `nomic-embed-text`.
 - Test marker `services` for tests that need Ollama + Qdrant (`uv run pytest -m services`).
-- Corpus is hand-curated Markdown in `data/corpus/`, git-ignored (third-party material,
-  public repo): it stays local. `data/raw` and `data/processed` are git-ignored too.
+- Corpus is hand-curated Markdown in `data/corpus/`, committed: the repo is private. 32 docs are
+  all-rights-reserved / personal-use-only patterns: never make the repo public with them in its
+  history (rewrite history first); the public demo serves only redistributable docs.
+  `data/raw` and `data/processed` are git-ignored.
 - Eval `source` = corpus section anchors `<doc id>#<heading slug>` (`corpus.slug`);
   `tests/test_eval.py` checks they resolve. Corpus examples must differ from eval questions.
 - Add new dependencies only in the step that needs them.
@@ -48,7 +52,7 @@ Portfolio/CV project.
 1. ✅ **Project setup**: uv, config, ruff/pytest/pre-commit, Ollama + Qdrant running,
    smoke tests, push to GitHub
 2. ✅ Scope + eval set: `SCOPE.md`, 62 questions in `eval/questions.yaml` (12 drafted by
-   Claude; review pending)
+   Claude, reviewed by me)
 3. ✅ Corpus in `data/corpus/*.md` (Markdown + YAML front matter with `licence` and
    `doc_type`, one file per source): 73 docs, ~124k words, 589 sections, 16 publishers.
    38 patterns (UK, US, dual US/UK, 19th-c UK and early/mid-20th-c US public-domain books),
