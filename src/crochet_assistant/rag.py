@@ -27,7 +27,8 @@ REFUSAL = "I can only help with crochet pattern notation, and my sources don't c
 # v2 (after the first Colab run): v1 over-refused trick questions, cited half the time and obeyed
 # an instruction hidden in a pasted row. The example uses picot, which no eval question asks about.
 # v3: same prompt plus code guards (guards.py) and the exact US/UK term table as a source
-PROMPT_VERSION = "v3"
+# v4: term table states the direction in words ("In a UK pattern, tr is the US dc")
+PROMPT_VERSION = "v4"
 SYSTEM_PROMPT = f"""You explain crochet pattern notation to crocheters: abbreviations, US vs UK \
 terms, repeats, and whole rows or rounds.
 

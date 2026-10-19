@@ -192,8 +192,11 @@ def term_notes(question: str) -> str:
     for us, us_name, uk, uk_name in TERMS:
         hit_us = re.search(_pattern(us), q) or us_name in q
         hit_uk = re.search(_pattern(uk), q) or uk_name in q
-        if hit_us or hit_uk:
-            lines.append(f"US {us} ({us_name}) = UK {uk} ({uk_name})")
+        # the direction in words: "US tr = UK dtr" was read backwards (7B v3, usuk-01)
+        if hit_uk:
+            lines.append(f"In a UK pattern, {uk} ({uk_name}) is the US {us} ({us_name}).")
+        if hit_us:
+            lines.append(f"In a US pattern, {us} ({us_name}) is the UK {uk} ({uk_name}).")
     conv, quote = CONVERT.search(question), QUOTE.search(question)
     if conv and quote:
         to = "UK" if conv.group(1).lower() in ("uk", "british") else "US"

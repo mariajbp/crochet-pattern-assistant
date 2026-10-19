@@ -74,14 +74,19 @@ def test_convert(text, to, expected):
 def test_term_notes_lists_both_meanings_of_dc():
     notes = term_notes("I learned US crochet. What does 'dc' mean in my British pattern?")
     assert notes.startswith(TERMS_SOURCE_TITLE)
-    assert "US dc (double crochet) = UK tr (treble)" in notes
-    assert "US sc (single crochet) = UK dc (double crochet)" in notes
+    assert "In a UK pattern, dc (double crochet) is the US sc (single crochet)." in notes
+    assert "In a US pattern, dc (double crochet) is the UK tr (treble)." in notes
 
 
 def test_term_notes_converts_quoted_text():
     notes = term_notes("Convert this to UK terms: 'ch 3, dc in next 5 sts, hdc in next st'")
     assert "Exact conversion to UK terms: 'ch 3, tr in next 5 sts, htr in next st'" in notes
-    assert "US hdc (half double crochet) = UK htr (half treble)" in notes
+    assert "In a US pattern, hdc (half double crochet) is the UK htr (half treble)." in notes
+
+
+def test_term_notes_direction_for_a_uk_question():
+    notes = term_notes("What is a UK treble (tr) in US terms?")
+    assert "In a UK pattern, tr (treble) is the US dc (double crochet)." in notes
 
 
 def test_term_notes_empty_without_stitch_names():
