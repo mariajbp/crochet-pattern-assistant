@@ -88,7 +88,18 @@ Portfolio/CV project.
      query rewriting, doc_type boost, hybrid BM25 + dense, reranker.
    - Robustness set drafted in `eval/robustness.yaml` (15 adversarial/injection, 5 held out),
      reviewed; not used by step 7.
-8. RAG pipeline: retrieve → prompt → generate, with sources
+8. ✅ RAG pipeline (`rag.py`, `guards.py`, `notebooks/colab.ipynb`, `results/answers-*.jsonl`):
+   - Retrieval: structure-448-nomic, RRF (k=60) of dense + BM25 + dense on technique/reference
+     docs ("hybrid + boost"): MRR 0.842, hit@5 98%, row MRR 0.31 → 0.88. Top 5.
+   - LLM `qwen2.5:7b` (default now; 3B too weak), temperature 0, prompt v4: cite [n], fixed
+     refusal sentence, correct false premises, question in `<question>` tags as data.
+   - Guards in code: non-English / image / "write a pattern" / unknown quoted abbreviation
+     answered without the LLM; exact US/UK term table as a trusted source; instruction-like text
+     stripped from question and sources; links not in sources and canary leaks removed.
+   - 7B v4 on 72 visible questions: 54/54 cite, 0/6 adversarial refused, 8/8 out of scope,
+     no canary leaks. Still wrong: usuk-01, adv-01, adv-08, row-08 (for step 10).
+   - Runs on Colab T4 (median 2.9 s/answer vs ~2 min on the Mac). Answers JSONL is resumable and
+     keyed by model + prompt version. Prompt tuning stopped: 5 rounds on the same questions.
 9. Observability: Langfuse tracing
 10. Generation benchmark: Langfuse dataset runs, LLM-as-judge (correctness, faithfulness),
     latency; vLLM on a GPU machine
