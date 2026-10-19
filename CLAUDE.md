@@ -108,7 +108,22 @@ Portfolio/CV project.
    72 traces, retrieval median 0.04 s, generation 2.9 s (~98% of the time). New orgs can't use
    the legacy `/api/public/traces`; read back with `/api/public/v2/observations`.
 10. Generation benchmark: Langfuse dataset runs, LLM-as-judge (correctness, faithfulness),
-    latency; vLLM on a GPU machine
+    latency; vLLM on a GPU machine. **In progress** (`benchmark.py`, `notebooks/colab_step10.ipynb`):
+    - Done: `eval/fresh.yaml` (22 held-out, review pending; 27 held out in total, 99 questions);
+      Langfuse dataset `crochet-eval`; one experiment per model; answers for qwen2.5:3b,
+      qwen2.5:7b, llama3.1:8b saved in `results/generation/*.jsonl` (keep: no need to regenerate).
+    - **Judge broken**: gemma2:9b gave only (0,0,false) or (2,2,true) on all 297 answers, with
+      clear mistakes (abbr-01 correct answer scored 0). `results/generation.md` is NOT valid.
+      Likely cause: the prompt's JSON example had real values (copied), and one call for 3 scores.
+    - Next: (1) judge prompt v2: reason before scores, placeholders, Ollama JSON-schema output,
+      `--rejudge` mode (re-grade saved answers, no regeneration); (2) I label ~25 answers in a
+      CSV (correctness 0/1/2, behaviour y/n) as ground truth; (3) pick the judge by agreement
+      with my labels: gemma2:9b v2, phi4 / qwen2.5:14b, maybe an API model (decision pending:
+      would send corpus snippets to the vendor; key in .env / Colab Secrets, never in chat);
+      (4) re-judge all, report, vLLM vs Ollama (10e), write-up.
+    - Notes: experiment runner is silent per question (add progress); Colab runtime disk is
+      wiped when a session dies (consider saving results to Drive); 7B v4 usuk-03 converts
+      dc -> sc (real error, judge right).
 11. FastAPI `POST /ask`, Docker Compose for the full stack, README with results table.
     Later use: a chat in my own web app (just me now, clients in the future), as a separate
     service called with an API key. Plan for: follow-up questions (rewrite to standalone),
